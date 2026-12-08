@@ -39,6 +39,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -578,3 +579,7 @@ td.strength { white-space: nowrap; }
   .capital { gap: 12px 16px; }
   .cap-tier { flex-basis: 100%; }
 }
+
+/* Touch: make every tappable thing respond on phones */
+.seg button, .card, tr.row, .cd-co, .hr button, .rail-toggle { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.seg button { cursor: pointer; }
