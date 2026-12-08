@@ -345,3 +345,17 @@ td.bid { white-space: nowrap; }
 .bid-skip .bid-note { color: var(--neg); }
 .bid-closed .bid-when, .bid-none .bid-when { color: var(--fg-3); }
 .plan { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.detail h3.sub-h { margin-top: 16px; }
+
+/* Kushal column */
+td.kushal { white-space: nowrap; }
+.k-verdict { color: var(--fg-2); }
+.k-score { margin-top: 2px; font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.k-apply .k-verdict { color: var(--accent); font-weight: 500; }
+.k-promising .k-verdict { color: var(--fg); }
+.k-avoid .k-verdict { color: var(--neg); }
+.k-too-little-data .k-verdict { color: var(--fg-3); }
+.kchecks li { align-items: flex-start; }
+.kchecks li svg { margin-top: 2px; }
+.k-label { display: block; color: var(--fg-2); }
+.k-val { display: block; color: var(--fg-3); font-size: 12px; line-height: 16px; }

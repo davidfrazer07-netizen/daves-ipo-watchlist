@@ -20,6 +20,33 @@
       show: (r) => r.subscription_x == null ? '—' : `${r.subscription_x}x` }
   ];
   const N = CHECKS.length;
+  // Kushal's method, from the podcast: market mood and quality of the money, not ratios.
+  const KCHECKS = [
+    { label: 'GMP 10%+', test: (r) => r.gmp_pct == null ? null : r.gmp_pct >= 10,
+      show: (r) => r.gmp_pct == null ? 'No GMP yet. Average the top three trackers' : `+${r.gmp_pct.toFixed(1)}%` },
+    { label: 'Anchor book', test: (r) => r.anchor_ok ?? null,
+      show: (r) => r.anchor || 'Want about 55–60% from Indian funds across many schemes, plus large foreign funds' },
+    { label: 'QIB demand', test: (r) => r.qib_ok ?? null,
+      show: (r) => r.qib || 'Check the institutional (QIB) figure on the last day' },
+    { label: 'Clean promoter', test: (r) => r.promoter_ok ?? null,
+      show: (r) => r.promoter_cases || 'Search the promoter’s name with fraud, GST, income tax and police cases' },
+    { label: 'P/E below peers', test: (r) => r.peers_ok ?? null,
+      show: (r) => r.peers || 'Compare with listed peers' },
+    { label: 'Profitable', test: (r) => r.loss ? false : (r.fy26_pat_cr != null || r.pat_margin != null) ? true : null,
+      show: (r) => r.loss ? 'Loss-making. Kushal avoids these' : (r.fy26_pat_cr != null || r.pat_margin != null) ? 'Yes' : 'Not known' }
+  ];
+  const KN = KCHECKS.length;
+  const kscore = (r) => {
+    const v = KCHECKS.map((c) => c.test(r));
+    const passed = v.filter((x) => x === true).length, failed = v.filter((x) => x === false).length, unknown = v.filter((x) => x === null).length;
+    const verdict = r.loss || r.promoter_ok === false ? 'Avoid'
+      : passed >= 4 && failed <= 1 ? 'Apply'
+      : passed >= 3 && failed === 0 ? 'Promising'
+      : unknown >= 4 ? 'Too little data' : 'Watch';
+    return { v, passed, failed, unknown, verdict };
+  };
+  const APPLY = 'If you can, apply as a big HNI (over ₹10 lakh). Your odds are roughly 1 in (big-HNI subscription ÷ 5), and a win is worth about ₹2 lakh. Otherwise apply one minimum retail lot from each family member’s demat. Extra lots in one name do not raise your odds. Skip small HNI, which has the worst odds.';
+  const SELL = 'Sell on listing day. Most mainboard IPOs fall back and build a base after listing.';
   const SVGNS = 'http://www.w3.org/2000/svg';
   const ICON = {
     y: '<path d="M20 6 9 17l-5-5"/>',
@@ -114,7 +141,7 @@
   fetch('ipos.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((rows) => {
-      data = rows.map((r) => ({ ...r, _s: score(r) }));
+      data = rows.map((r) => ({ ...r, _s: score(r), _k: kscore(r) }));
       renderHead();
       renderShort();
       renderCounts();
@@ -246,6 +273,9 @@
         tr.append(el('td', `num metric v-${cls(v)}${hide}`, c.show(r)));
       });
       tr.append(el('td', 'num hide-md' + (r.gmp_pct == null ? ' dim' : ''), r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%`));
+      const kc = el('td', 'kushal k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'));
+      kc.append(el('div', 'k-verdict', r._k.verdict), el('div', 'k-score', `${r._k.passed}/${KN} · ${r._k.failed} fail`));
+      tr.append(kc);
       tr.append(el('td', 'read hide-md', r.view));
 
       const toggle = () => {
@@ -261,7 +291,7 @@
       const dt = el('tr', 'detail');
       dt.hidden = !isOpen;
       const td = el('td');
-      td.colSpan = 4 + N + 2;
+      td.colSpan = 4 + N + 3;
       const grid = el('div', 'detail-grid');
 
       const checks = el('ul', 'checks');
@@ -282,10 +312,24 @@
       if (Array.isArray(r.sub_trend) && r.sub_trend.length) {
         planBox.append(el('p', 'facts', 'Subscription so far: ' + r.sub_trend.map((t) => `${fmtDate(t.d)} ${t.x}x`).join(' → ')));
       }
+      if (plan.k !== 'closed' && plan.k !== 'none' && plan.k !== 'skip') {
+        planBox.append(el('h3', 'sub-h', 'How to apply'), el('p', null, APPLY));
+      }
+      if (plan.k !== 'none' && plan.k !== 'skip') planBox.append(el('h3', 'sub-h', 'After allotment'), el('p', null, SELL));
       checksBox.append(planBox);
 
       const forBox = el('div');
       forBox.append(el('h3', null, 'The case for'), el('p', null, r.thesis));
+      const kl = el('ul', 'checks kchecks');
+      KCHECKS.forEach((c, i) => {
+        const v = r._k.v[i];
+        const li = el('li', cls(v));
+        const txt = el('div');
+        txt.append(el('span', 'k-label', c.label), el('span', 'k-val', c.show(r)));
+        li.append(icon(cls(v)), txt);
+        kl.append(li);
+      });
+      forBox.append(el('h3', 'sub-h', `Kushal’s method · ${r._k.passed} of ${KN} · ${r._k.verdict}`), kl);
       const against = el('div');
       against.append(el('h3', null, 'The case against'), el('p', null, r.risk));
       const u = safeUrl(r.source_url);

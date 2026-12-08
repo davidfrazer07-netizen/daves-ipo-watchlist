@@ -22,7 +22,15 @@
   "de": 0.13,
   "roe": 25.2,
   "pat_margin": 23.6,
-  "loss": false
+  "loss": false,
+  "anchor_ok": true,
+  "anchor": "₹846.6 cr from 86 anchors. Indian funds 47.5% via 53 schemes of 22 fund houses, plus T. Rowe Price, Goldman Sachs and Schroders",
+  "qib_ok": true,
+  "qib": "Over 220x",
+  "promoter_ok": null,
+  "promoter_cases": "Not checked. Read the RHP’s outstanding litigation section",
+  "peers_ok": null,
+  "peers": "45.8× at the top of the band. No peer P/E found"
  },
  {
   "company": "TMC Transformers",
@@ -57,7 +65,15 @@
     "d": "2026-12-08",
     "x": 1.3
    }
-  ]
+  ],
+  "anchor_ok": null,
+  "anchor": "₹246.6 cr from anchors at ₹642 on 3 Dec. Investor list not published in what we found",
+  "qib_ok": false,
+  "qib": "About 0x on day 1, 1.3x overall",
+  "promoter_ok": true,
+  "promoter_cases": "No criminal or material civil cases. 7 small tax matters, about ₹0.16 cr in total",
+  "peers_ok": null,
+  "peers": "No peer P/E found"
  },
  {
   "company": "Travelstack Tech",
@@ -107,7 +123,10 @@
   "de": 0.62,
   "roe": 21.7,
   "pat_margin": 3.6,
-  "loss": false
+  "loss": false,
+  "peers_ok": true,
+  "peers": "About 33–35× vs MacPower CNC 62× and Jyoti CNC 70×",
+  "promoter_cases": "Nothing found in public reporting. Check the RHP"
  },
  {
   "company": "Milestone Gears",
@@ -121,7 +140,7 @@
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
-  "gmp_pct": null,
+  "gmp_pct": 2.3,
   "subscription_x": null,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -146,7 +165,7 @@
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
-  "gmp_pct": null,
+  "gmp_pct": 5.3,
   "subscription_x": null,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -157,7 +176,10 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "anchor": "₹84.4 cr from anchors on 4 Dec (one source). Investor list not found",
+  "peers_ok": true,
+  "peers": "About 22.5× vs Jain Resource Recycling 27.5× (one source)"
  },
  {
   "company": "Veritas Finance",
@@ -182,7 +204,9 @@
   "de": null,
   "roe": 11,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "peers_ok": false,
+  "peers": "16.7× vs Five Star Business Finance about 10.6×"
  },
  {
   "company": "InCred Holdings",
@@ -207,7 +231,9 @@
   "de": 3.0,
   "roe": 10.2,
   "pat_margin": 16.3,
-  "loss": false
+  "loss": false,
+  "peers_ok": true,
+  "peers": "20.9× vs a peer average of about 21×. Roughly in line"
  },
  {
   "company": "Lalbaba Engineering",
@@ -307,7 +333,9 @@
   "de": 1.14,
   "roe": 15.2,
   "pat_margin": 10.6,
-  "loss": false
+  "loss": false,
+  "promoter_ok": false,
+  "promoter_cases": "Subsidiaries face 22 material civil cases and 7 criminal proceedings (about ₹3,969 cr). The Zostel case could force a transfer of up to 7% of shares"
  },
  {
   "company": "Zepto",
