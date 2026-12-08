@@ -41,7 +41,42 @@
   ];
   const N = CHECKS.length;
   const TABLE_KEYS = ['fresh', 'de', 'roe', 'pat', 'sub', 'gmp'];
-  const APPLY = 'If you can, apply as a big HNI (over ₹10 lakh). Your odds are roughly 1 in (big-HNI subscription ÷ 5), and a win is worth about ₹2 lakh. Otherwise apply one minimum retail lot from each family member’s demat. Extra lots in one name do not raise your odds. Skip small HNI, which has the worst odds.';
+  // ---- Your capital: decides which categories the plan offers ----
+  const BIG_HNI_FROM = 15e5; // big HNI is offered only from ₹15 lakh of capital
+  const prefs = { capital: 8e5, demats: 1 };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem('ipo-prefs') || '{}')); } catch (e) { /* ignore */ }
+  const inr = (v) => v >= 1e5 ? `₹${String(Math.round(v / 1e3) / 100)} lakh` : `₹${Math.round(v).toLocaleString('en-IN')}`;
+  const lotInfo = (r) => {
+    const exact = r.lot_size && r.price_hi;
+    const lot = exact ? r.lot_size * r.price_hi : 15000;
+    const above = (lim) => (Math.floor(lim / lot) + 1) * lot;
+    return { lot, exact, shni: above(2e5), bhni: above(10e5) };
+  };
+  function applyPlan(r) {
+    const { lot, exact, shni, bhni } = lotInfo(r);
+    const C = prefs.capital, n = Math.max(1, prefs.demats);
+    const est = exact ? '' : ' (about; the exact lot is set by the price band)';
+    const lines = [];
+    if (C < lot) return [`Your capital of ${inr(C)} is below one minimum lot of ${inr(lot)}${est}. Skip this one.`];
+    const retailN = Math.min(n, Math.floor(C / lot));
+    if (C >= BIG_HNI_FROM && C >= bhni) {
+      const rest = Math.min(n - 1, Math.floor((C - bhni) / lot));
+      lines.push(`Big HNI: one application of ${inr(bhni)} from one demat. Odds are roughly 1 in (big-HNI subscription ÷ 5), and a win is worth about ${inr(shni)}.`);
+      if (rest > 0) lines.push(`Retail: one minimum lot of ${inr(lot)} from each of ${rest} other demat${rest > 1 ? 's' : ''}${est}.`);
+      lines.push(`Total blocked: ${inr(bhni + rest * lot)} of ${inr(C)}. Bids over ₹5 lakh cannot use UPI, so place the big HNI bid through your bank’s ASBA.`);
+    } else {
+      lines.push(`Retail: one minimum lot of ${inr(lot)} from each of ${retailN} demat${retailN > 1 ? 's' : ''}${est}. Odds are about 1 in the retail subscription for each application.`);
+      const spare = C - retailN * lot;
+      if (n >= 2 && C - (retailN - 1) * lot >= shni) {
+        lines.push(`Small HNI, optional: switch one demat from retail to a small HNI bid of ${inr(shni)}. A demat can bid in only one category per issue.`);
+      } else if (spare > 0 && n === 1 && C >= shni) {
+        lines.push(`With one demat, choose either retail or small HNI (${inr(shni)}). Retail usually has the better odds.`);
+      }
+      lines.push(C < BIG_HNI_FROM ? `Big HNI unlocks from ${inr(BIG_HNI_FROM)} of capital.` : `Big HNI needs at least ${inr(bhni)} in one application.`);
+    }
+    lines.push('Apply the minimum only. Extra lots in one name do not raise your odds.');
+    return lines;
+  }
   const SELL = 'Sell on listing day. Most mainboard IPOs fall back and build a base after listing.';
   const SVGNS = 'http://www.w3.org/2000/svg';
   const ICON = {
@@ -265,7 +300,10 @@
       planBox.append(el('p', 'facts', 'Subscription so far: ' + r.sub_trend.map((t) => `${fmtDate(t.d)} ${t.x}x`).join(' → ')));
     }
     if (plan.k !== 'closed' && plan.k !== 'none' && plan.k !== 'skip') {
-      planBox.append(el('h3', 'sub-h', 'How to apply'), el('p', null, APPLY));
+      planBox.append(el('h3', 'sub-h', `Your plan · ${inr(prefs.capital)}, ${prefs.demats} demat${prefs.demats > 1 ? 's' : ''}`));
+      const ul = el('ul', 'plan-list');
+      applyPlan(r).forEach((t) => ul.append(el('li', null, t)));
+      planBox.append(ul);
     }
     if (plan.k !== 'none' && plan.k !== 'skip') planBox.append(el('h3', 'sub-h', 'After allotment'), el('p', null, SELL));
     checksBox.append(planBox);
@@ -574,7 +612,7 @@
       read.append(document.createTextNode(r.view));
       card.append(head, body, metrics, read);
       const btn = bidButton(r);
-      if (btn) { const row = el('div', 'bid-row'); row.append(btn, el('span', null, 'Last day. Check it is past 60x, then bid the minimum lot before 4 pm')); card.append(row); }
+      if (btn) { const row = el('div', 'bid-row'); row.append(btn, el('span', null, applyPlan(r)[0])); card.append(row); }
       if (isOpen) {
         const d = detailGrid(r, plan);
         d.classList.add('card-detail');
@@ -715,6 +753,32 @@
       }
       list.append(li);
     });
+  }
+
+  // Capital inputs
+  const capIn = document.getElementById('cap-amount'), demIn = document.getElementById('cap-demats'), capOut = document.getElementById('cap-tier');
+  const showTier = () => {
+    if (!capOut) return;
+    const C = prefs.capital;
+    capOut.replaceChildren();
+    const big = C >= BIG_HNI_FROM;
+    capOut.append(el('b', big ? 'tier-big' : null, big ? 'Big HNI unlocked' : 'Retail and small HNI'),
+      document.createTextNode(big ? ` · one big HNI bid plus a retail lot in each other demat` : ` · big HNI unlocks at ${inr(BIG_HNI_FROM)}`));
+  };
+  if (capIn && demIn) {
+    capIn.value = prefs.capital / 1e5;
+    demIn.value = prefs.demats;
+    const onChange = () => {
+      const c = parseFloat(capIn.value), d = parseInt(demIn.value, 10);
+      if (Number.isFinite(c) && c > 0) prefs.capital = Math.round(c * 1e5);
+      if (Number.isFinite(d) && d > 0) prefs.demats = Math.min(20, d);
+      try { localStorage.setItem('ipo-prefs', JSON.stringify(prefs)); } catch (e) { /* ignore */ }
+      showTier();
+      if (data.length) renderRows();
+    };
+    capIn.addEventListener('input', onChange);
+    demIn.addEventListener('input', onChange);
+    showTier();
   }
 
   // Rail drawer on narrow screens

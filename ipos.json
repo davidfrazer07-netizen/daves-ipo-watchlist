@@ -130,7 +130,8 @@
   "peers_ok": true,
   "peers": "About 33–35× vs MacPower CNC 62× and Jyoti CNC 70×",
   "promoter_cases": "Nothing found in public reporting. Check the RHP",
-  "groww_url": "https://groww.in/ipo/mehta-hitech-industries-ipo"
+  "groww_url": "https://groww.in/ipo/mehta-hitech-industries-ipo",
+  "lot_size": 60
  },
  {
   "company": "Milestone Gears",
@@ -185,7 +186,8 @@
   "anchor": "₹84.4 cr from anchors on 4 Dec (one source). Investor list not found",
   "peers_ok": true,
   "peers": "About 22.5× vs Jain Resource Recycling 27.5× (one source)",
-  "groww_url": "https://groww.in/ipo/gujarat-victory-forging-ipo"
+  "groww_url": "https://groww.in/ipo/gujarat-victory-forging-ipo",
+  "lot_size": 98
  },
  {
   "company": "Veritas Finance",
@@ -346,7 +348,8 @@
   "loss": false,
   "promoter_ok": false,
   "promoter_cases": "Subsidiaries face 22 material civil cases and 7 criminal proceedings (about ₹3,969 cr). The Zostel case could force a transfer of up to 7% of shares",
-  "groww_url": "https://groww.in/ipo/oyo-ipo"
+  "groww_url": "https://groww.in/ipo/oyo-ipo",
+  "lot_size": 1153
  },
  {
   "company": "Zepto",
