@@ -585,3 +585,5 @@ td.strength { white-space: nowrap; }
 .seg button { cursor: pointer; }
 
 .method { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-bottom: 64px; }
+
+#ledger { margin-bottom: 64px; }
