@@ -549,7 +549,10 @@
       });
 
       body.append(gauge(r), scores);
-      card.append(head, body, metrics, el('p', 'card-read', r.view));
+      const read = el('p', 'card-read');
+      const kv = el('span', 'k-verdict-m k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'), `Kushal: ${r._k.verdict}`);
+      read.append(kv, document.createTextNode(r.view));
+      card.append(head, body, metrics, read);
       if (isOpen) {
         const d = detailGrid(r, plan);
         d.classList.add('card-detail');
