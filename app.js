@@ -544,7 +544,7 @@
       const metrics = el('dl', 'card-metrics');
       CHECKS.forEach((c, i) => {
         const d = el('div', 'v-' + cls(r._s.v[i]));
-        d.append(el('dt', null, { fresh: 'Fresh', de: 'D/E', roe: 'ROE', pat: 'PAT margin', sub: 'Subscribed' }[c.k]), el('dd', 'mono', c.show(r)));
+        d.append(el('dt', null, { fresh: 'Fresh', de: 'D/E', roe: 'ROE', pat: 'PAT', sub: 'Subs' }[c.k]), el('dd', 'mono', c.show(r)));
         metrics.append(d);
       });
 
@@ -642,8 +642,8 @@
     };
     const cw = (W - pad.l - pad.r) / (N + 1), ch = (H - pad.t - pad.b) / (KN + 1);
     const cx = (i) => pad.l + (i + 0.5) * cw, cy = (j) => H - pad.b - (j + 0.5) * ch;
-    mk('rect', { class: 'ag-zone', x: pad.l + 3 * cw, y: pad.t, width: (N - 2) * cw, height: (KN - 2) * ch, rx: 6 });
-    const zl = mk('text', { class: 'ag-zone-label', x: W - pad.r - 8, y: pad.t + 16, 'text-anchor': 'end' });
+    mk('rect', { class: 'ag-zone', x: cx(3) - 10, y: cy(KN) - 10, width: cx(N) - cx(3) + 20, height: cy(3) - cy(KN) + 20, rx: 6 });
+    const zl = mk('text', { class: 'ag-zone-label', x: cx(N) + 6, y: cy(KN) - 14, 'text-anchor': 'end' });
     zl.textContent = 'Both agree';
     for (let i = 0; i <= N; i++) {
       mk('line', { class: 'tl-grid', x1: cx(i), x2: cx(i), y1: pad.t, y2: H - pad.b });
@@ -664,16 +664,15 @@
     cells.forEach((list, k) => {
       const [i, j] = k.split('-').map(Number);
       list.forEach((r, idx) => {
-        const per = Math.max(1, Math.floor((cw - 8) / 12));
+        const per = Math.max(1, Math.min(3, Math.floor((cw - 6) / 10)));
         const rowI = Math.floor(idx / per), colI = idx % per;
         const inRow = Math.min(per, list.length - rowI * per);
-        const rowsN = Math.ceil(list.length / per);
-        const x = cx(i) + (colI - (inRow - 1) / 2) * 12, y = cy(j) + (rowI - (rowsN - 1) / 2) * 12;
+        const x = cx(i) + (colI - (inRow - 1) / 2) * 10, y = cy(j) - rowI * 10;
         const good = r._s.passed >= 3 && r._k.passed >= 3;
         const g = mk('g', { class: 'ag-dot' + (good ? ' is-good' : '') + (r._k.verdict === 'Avoid' ? ' is-avoid' : ''), tabindex: 0, role: 'button', 'aria-label': `${r.company}: ${r._s.passed} of ${N} filters, Kushal ${r._k.passed} of ${KN}, ${r._k.verdict}` });
         g.style.setProperty('--x', x + 'px'); g.style.setProperty('--y', y + 'px');
         if (!reduce) g.style.transitionDelay = (n++ * 30) + 'ms';
-        mk('circle', { r: 5, cx: 0, cy: 0 }, g);
+        mk('circle', { r: 4, cx: 0, cy: 0 }, g);
         mk('circle', { class: 'ag-hit', r: 10, cx: 0, cy: 0 }, g);
         const show = () => {
           tip.replaceChildren(el('b', null, r.company), el('div', null, `Your filters ${r._s.passed}/${N} · Kushal ${r._k.passed}/${KN}`), el('div', null, r._k.verdict));

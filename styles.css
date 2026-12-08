@@ -414,27 +414,31 @@ td.kushal { white-space: nowrap; }
 .ag-dot.is-good circle { fill: var(--accent); stroke: var(--accent); }
 .ag-dot.is-avoid circle { stroke: var(--neg); }
 .ag-dot circle.ag-hit, .ag-dot.is-good circle.ag-hit, .ag-dot.is-avoid circle.ag-hit { fill: transparent; stroke: none; }
-.ag-dot:hover circle:first-child, .ag-dot:focus circle:first-child { r: 7; }
+.ag-dot:hover circle:first-child, .ag-dot:focus circle:first-child { r: 6; }
 @media (prefers-reduced-motion: reduce) { .ag-dot { transform: translate(var(--x), var(--y)); transition: none; } }
 
 /* Cards */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; }
-.card { min-width: 0; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; cursor: pointer; display: grid; gap: 16px; align-content: start; transition: border-color 160ms var(--ease); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 12px; }
+.card { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; cursor: pointer; display: grid; gap: 16px; align-content: start; transition: border-color 160ms var(--ease); }
+.card > * { min-width: 0; }
 .card:hover { border-color: var(--line-strong); }
 .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .card.is-open { grid-column: 1 / -1; cursor: default; border-color: var(--line-strong); }
-.card.bid-today, .card.bid-go { border-left: 3px solid var(--accent); }
-.card-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.card-bid { text-align: right; flex: none; }
-.card-scores { display: grid; gap: 8px; }
-.card-score { display: grid; grid-template-columns: 80px auto 32px 1fr; gap: 10px; align-items: center; font-size: 13px; }
-.card-score-label { color: var(--fg-3); }
-.card-score-num { font-family: var(--mono); color: var(--fg-2); font-size: 12px; }
-.card-score .k-verdict { justify-self: end; }
+.card.bid-today, .card.bid-go { box-shadow: inset 3px 0 0 var(--accent); }
+.card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.card-head .co-name, .card-head .co-sector { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-bid { text-align: right; max-width: 160px; }
+.card-bid .bid-note { white-space: normal; }
+.card-body { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: center; }
+.card-scores { display: grid; gap: 10px; min-width: 0; }
+.card-score { display: grid; grid-template-columns: 72px 48px 28px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13px; line-height: 20px; }
+.card-score-label { color: var(--fg-3); white-space: nowrap; }
+.card-score-num { font-family: var(--mono); color: var(--fg-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.card-score .k-verdict { justify-self: end; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .card-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.card-metrics > div { min-width: 0; }
 .card-metrics dt { color: var(--fg-3); font-size: 11px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-metrics dd { margin: 2px 0 0; font-size: 13px; color: var(--fg-2); }
+.card-metrics dd { margin: 2px 0 0; font-size: 13px; line-height: 20px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-metrics .v-y dd { color: var(--fg); }
 .card-metrics .v-n dd { color: var(--neg); }
 .card-metrics .v-u dd { color: var(--fg-3); }
@@ -453,9 +457,6 @@ td.kushal { white-space: nowrap; }
 }
 @media (max-width: 720px) {
   .cd { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: 1fr; }
-  .card-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .card-score { grid-template-columns: 64px auto 32px 1fr; }
 }
 
 /* Health gauge */
@@ -473,7 +474,9 @@ td.kushal { white-space: nowrap; }
 .g-num.is-low { fill: var(--fg-3); }
 .g-label { fill: var(--fg-3); font-family: var(--sans); font-size: 10px; }
 @media (prefers-reduced-motion: reduce) { .g-seg { transition: none; stroke-dashoffset: 0; } }
-.card-body { display: flex; align-items: center; gap: 20px; }
-.card-body .card-scores { flex: 1; min-width: 0; }
 .co .gauge-sm { margin-left: auto; }
-@media (max-width: 720px) { .cards { grid-template-columns: 1fr; } .card-body { gap: 12px; } .card-body .gauge { width: 96px; height: 54px; } }
+@media (max-width: 720px) { .card-body { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; } .card-body .gauge { width: 96px; height: 54px; } .card-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card-score .strip { justify-self: start; }
+/* Market band: align label block with facts */
+.market { align-items: start; }
