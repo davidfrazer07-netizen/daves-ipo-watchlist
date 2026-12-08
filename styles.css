@@ -545,3 +545,7 @@ td.strength { white-space: nowrap; }
   .card-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
   .card-verdict { font-size: 14px; }
 }
+.kchecks li { align-items: flex-start; }
+.kchecks li svg { margin-top: 2px; }
+.k-label { display: block; color: var(--fg-2); }
+.k-val { display: block; color: var(--fg-3); font-size: 12px; line-height: 16px; }
