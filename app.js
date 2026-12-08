@@ -615,8 +615,11 @@
     cells.forEach((list, k) => {
       const [i, j] = k.split('-').map(Number);
       list.forEach((r, idx) => {
-        const off = (idx - (list.length - 1) / 2) * 12;
-        const x = cx(i) + off, y = cy(j);
+        const per = Math.max(1, Math.floor((cw - 8) / 12));
+        const rowI = Math.floor(idx / per), colI = idx % per;
+        const inRow = Math.min(per, list.length - rowI * per);
+        const rowsN = Math.ceil(list.length / per);
+        const x = cx(i) + (colI - (inRow - 1) / 2) * 12, y = cy(j) + (rowI - (rowsN - 1) / 2) * 12;
         const good = r._s.passed >= 3 && r._k.passed >= 3;
         const g = mk('g', { class: 'ag-dot' + (good ? ' is-good' : '') + (r._k.verdict === 'Avoid' ? ' is-avoid' : ''), tabindex: 0, role: 'button', 'aria-label': `${r.company}: ${r._s.passed} of ${N} filters, Kushal ${r._k.passed} of ${KN}, ${r._k.verdict}` });
         g.style.setProperty('--x', x + 'px'); g.style.setProperty('--y', y + 'px');

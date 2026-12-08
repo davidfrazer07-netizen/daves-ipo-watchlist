@@ -413,7 +413,7 @@ td.kushal { white-space: nowrap; }
 .ag-dot circle { fill: var(--card); stroke: var(--fg-2); stroke-width: 1.5; transition: r 160ms var(--ease); }
 .ag-dot.is-good circle { fill: var(--accent); stroke: var(--accent); }
 .ag-dot.is-avoid circle { stroke: var(--neg); }
-.ag-dot .ag-hit { fill: transparent; stroke: none; }
+.ag-dot circle.ag-hit, .ag-dot.is-good circle.ag-hit, .ag-dot.is-avoid circle.ag-hit { fill: transparent; stroke: none; }
 .ag-dot:hover circle:first-child, .ag-dot:focus circle:first-child { r: 7; }
 @media (prefers-reduced-motion: reduce) { .ag-dot { transform: translate(var(--x), var(--y)); transition: none; } }
 
