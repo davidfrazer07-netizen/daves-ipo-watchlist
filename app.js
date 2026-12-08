@@ -190,6 +190,8 @@
   };
   const rank = (a, b) => b._s.passed - a._s.passed || a._s.failed - b._s.failed || a.company.localeCompare(b.company);
 
+  const PHONE = matchMedia('(max-width: 720px)');
+  PHONE.addEventListener('change', () => { if (data.length) renderRows(); });
   let data = [];
   let filter = 'active';
   let openRow = null;
@@ -336,7 +338,7 @@
   function renderRows() {
     const tbody = document.getElementById('rows');
     tbody.replaceChildren();
-    const useCards = filter === 'active';
+    const useCards = filter === 'active' || PHONE.matches;
     document.getElementById('table-wrap').hidden = useCards;
     document.getElementById('cards').hidden = !useCards;
     if (useCards) { renderCards(); return; }
