@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India IPO Watchlist</title>
+  <meta name="description" content="A weekly shortlist of Indian mainboard IPOs, scored on six checks: profit, price, cash flow, fresh money, growth and demand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='0' y='2' width='4' height='12' rx='1' fill='%23b45309'/%3E%3Crect x='6' y='2' width='4' height='12' rx='1' fill='%23b45309'/%3E%3Crect x='12.5' y='2.5' width='3' height='11' rx='1' fill='none' stroke='%23737373'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        India IPO Watchlist
+      </div>
+      <div class="top-meta"><span class="long">Mainboard · NSE/BSE · </span>As of <span id="asof">8 Dec 2026</span></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="head enter" id="overview">
+      <p class="eyebrow">Week of 8 December 2026</p>
+      <h1>Which IPOs are worth a bid this week</h1>
+      <p class="lede" id="lede">Loading the week’s issues…</p>
+    </section>
+
+    <section class="stats enter" id="stats" aria-label="This week in numbers">
+      <div class="stat">
+        <p class="stat-label">Open or opening this week</p>
+        <p class="stat-value" id="s-active">—</p>
+        <p class="stat-sub">Mainboard issues, 8–11 Dec</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Pass 4 or more of 6 checks</p>
+        <p class="stat-value is-accent" id="s-strong">—</p>
+        <p class="stat-sub" id="s-strong-sub">—</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Highest grey-market premium</p>
+        <p class="stat-value" id="s-gmp">—</p>
+        <p class="stat-sub" id="s-gmp-sub">—</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Next to list</p>
+        <p class="stat-value" id="s-next">—</p>
+        <p class="stat-sub" id="s-next-sub">—</p>
+      </div>
+    </section>
+
+    <div class="grid enter">
+      <section class="panel" id="window">
+        <div class="panel-head">
+          <div>
+            <h2>The IPO window</h2>
+            <p class="panel-sub">Bidding period, then the wait until listing</p>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="sw sw-short"></i>Shortlist</span>
+            <span><i class="sw sw-window"></i>Bidding</span>
+            <span><i class="sw sw-list"></i>Listing</span>
+          </div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <aside class="panel" id="shortlist">
+        <div class="panel-head">
+          <div>
+            <h2>Shortlist</h2>
+            <p class="panel-sub">This week’s issues, ranked by checks passed</p>
+          </div>
+        </div>
+        <ol class="short" id="short"></ol>
+        <p class="short-foot">Hatched cells are checks with no public data yet, not failures</p>
+      </aside>
+    </div>
+
+    <section id="ledger" class="enter">
+      <div class="ledger-head">
+        <div>
+          <h2>Every issue</h2>
+          <p class="panel-sub">P/E at the top of the price band · GMP as a share of the top price · Select a row for the case for and against</p>
+        </div>
+        <div class="seg" role="group" aria-label="Filter issues" id="seg">
+          <button type="button" data-f="all" aria-pressed="true">All<span class="count" data-c="all"></span></button>
+          <button type="button" data-f="active" aria-pressed="false">This week<span class="count" data-c="active"></span></button>
+          <button type="button" data-f="soon" aria-pressed="false">Listing soon<span class="count" data-c="soon"></span></button>
+          <button type="button" data-f="pipeline" aria-pressed="false">2027 pipeline<span class="count" data-c="pipeline"></span></button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Status</th>
+              <th class="hide-sm">Bidding</th>
+              <th class="hide-sm">Price band</th>
+              <th class="num hide-sm">Issue, ₹ cr</th>
+              <th class="num hide-sm">P/E</th>
+              <th class="num">GMP</th>
+              <th class="hide-sm">Our read</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="method" id="method">
+      <div>
+        <h2>The six checks</h2>
+        <dl>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Profitable</dt><dd>Net profit in FY26</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Fair price</dt><dd>P/E or price-to-book at or below listed peers, per independent reviews</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Cash backs profit</dt><dd>Operating cash flow positive in the latest period</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Fresh money</dt><dd>Over half the issue is new shares, so cash goes to the company</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Growing</dt><dd>Revenue growing more than 20% a year</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Demand</dt><dd>GMP above 10% or more than 3x subscribed</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Read this first</h2>
+        <p>Compiled on 8 Dec 2026 from IPO trackers, broker notes and news. Sources often disagree on grey-market premium and subscription figures, and the checks are a rule of thumb, not a rating. This is a research aid, not investment advice.</p>
+        <p>For issues still open, institutional (QIB) bidding on the last day is usually the best single signal. Confirm final dates and terms on NSE, BSE or the registrar before you bid.</p>
+        <h2 style="margin-top:24px">Sources</h2>
+        <ul class="sources" id="sources"></ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>India IPO Watchlist · data as of 8 Dec 2026 · not investment advice</span>
+      <span>Design pass with unslop by <a href="https://x.com/heydamir">@heydamir</a></span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
