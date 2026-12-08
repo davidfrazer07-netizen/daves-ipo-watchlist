@@ -108,7 +108,7 @@
     const clears = live.filter((r) => r._s.passed >= 4);
 
     const lede = document.getElementById('lede');
-    const parts = [document.createTextNode(`${live.length} mainboard issues are open or open this week. `)];
+    const parts = [document.createTextNode(`${live.length} mainboard issues are open now or open this week. `)];
     if (clears.length) {
       parts.push(el('b', null, clears.map((r) => r.company).join(', ')), document.createTextNode(` ${clears.length === 1 ? 'clears' : 'clear'} four or more of the five filters. `));
     } else if (best) {

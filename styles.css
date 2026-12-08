@@ -215,6 +215,8 @@ tr.row { cursor: pointer; transition: background-color 140ms var(--ease); }
 tr.row:hover, tr.row.is-open { background: var(--raised); }
 tr.row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .co { display: flex; align-items: center; gap: 12px; }
+.co > div { min-width: 200px; }
+@media (max-width: 720px) { .co > div { min-width: 0; } }
 .co-name { font-weight: 500; font-size: 14px; }
 .co-sector { color: var(--fg-3); font-size: 12px; line-height: 16px; }
 .chev { width: 16px; height: 16px; color: var(--fg-3); transition: transform 180ms var(--ease); flex: none; }
