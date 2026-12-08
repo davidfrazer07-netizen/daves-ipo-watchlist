@@ -401,7 +401,7 @@
       const iso = dt.toISOString().slice(0, 10);
       const idx = d - Math.ceil(d0);
       mk('line', { class: 'tl-grid', x1: x(d), x2: x(d), y1: top - 6, y2: H });
-      if (idx % step === 0 && Math.abs(d - todayD) > (step === 1 ? 0 : 1)) {
+      if (idx % step === 0 && Math.abs(x(d) - x(todayD)) > 30) {
         const t = mk('text', { x: x(d), y: 12, 'text-anchor': 'middle' });
         t.textContent = idx === 0 || dt.getUTCDate() === 1 ? fmtDate(iso) : String(dt.getUTCDate());
       }
