@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>India IPO Watchlist</title>
-  <meta name="description" content="A weekly shortlist of Indian mainboard IPOs, scored on six checks: profit, price, cash flow, fresh money, growth and demand.">
+  <meta name="description" content="Indian mainboard IPOs this week, run through five listing-day filters: fresh issue, low debt, ROE, PAT margin and subscription.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -18,14 +18,14 @@
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
         India IPO Watchlist
       </div>
-      <div class="top-meta"><span class="long">Mainboard · NSE/BSE · </span>As of <span id="asof">8 Dec 2026</span></div>
+      <div class="top-meta"><span class="long">Mainboard · NSE/BSE · </span>As of 8 Dec 2026</div>
     </div>
   </header>
 
   <main class="page">
     <section class="head enter" id="overview">
       <p class="eyebrow">Week of 8 December 2026</p>
-      <h1>Which IPOs are worth a bid this week</h1>
+      <h1>Which IPOs pass the listing-day filters</h1>
       <p class="lede" id="lede">Loading the week’s issues…</p>
     </section>
 
@@ -36,20 +36,32 @@
         <p class="stat-sub">Mainboard issues, 8–11 Dec</p>
       </div>
       <div class="stat">
-        <p class="stat-label">Pass 4 or more of 6 checks</p>
-        <p class="stat-value is-accent" id="s-strong">—</p>
-        <p class="stat-sub" id="s-strong-sub">—</p>
+        <p class="stat-label">Best on the filters this week</p>
+        <p class="stat-value is-accent" id="s-best">—</p>
+        <p class="stat-sub" id="s-best-sub">—</p>
       </div>
       <div class="stat">
-        <p class="stat-label">Highest grey-market premium</p>
-        <p class="stat-value" id="s-gmp">—</p>
-        <p class="stat-sub" id="s-gmp-sub">—</p>
+        <p class="stat-label">Most subscribed</p>
+        <p class="stat-value" id="s-sub">—</p>
+        <p class="stat-sub" id="s-sub-sub">—</p>
       </div>
       <div class="stat">
         <p class="stat-label">Next to list</p>
         <p class="stat-value" id="s-next">—</p>
         <p class="stat-sub" id="s-next-sub">—</p>
       </div>
+    </section>
+
+    <section class="market enter" id="market" aria-label="Market check">
+      <div class="market-verdict">
+        <span class="market-tag">Filter 0 · Market</span>
+        <strong>Supportive, but fragile</strong>
+      </div>
+      <ul class="market-facts">
+        <li><span class="mono">25,921</span> Nifty close on 7 Dec; the Sensex sits about 1% below its 52-week high</li>
+        <li><span class="mono">+₹1.36 lakh cr</span> net foreign buying in November, after a ~12% fall in March</li>
+        <li>Bull markets lift listing-day odds. Check again before you bid.</li>
+      </ul>
     </section>
 
     <div class="grid enter">
@@ -60,7 +72,7 @@
             <p class="panel-sub">Bidding period, then the wait until listing</p>
           </div>
           <div class="legend" aria-hidden="true">
-            <span><i class="sw sw-short"></i>Shortlist</span>
+            <span><i class="sw sw-short"></i>3+ filters</span>
             <span><i class="sw sw-window"></i>Bidding</span>
             <span><i class="sw sw-list"></i>Listing</span>
           </div>
@@ -72,11 +84,11 @@
         <div class="panel-head">
           <div>
             <h2>Shortlist</h2>
-            <p class="panel-sub">This week’s issues, ranked by checks passed</p>
+            <p class="panel-sub">This week’s issues, ranked by filters passed</p>
           </div>
         </div>
         <ol class="short" id="short"></ol>
-        <p class="short-foot">Hatched cells are checks with no public data yet, not failures</p>
+        <p class="short-foot">Hatched cells have no data yet. Subscription only counts once bidding closes, so wait for the last day.</p>
       </aside>
     </div>
 
@@ -84,7 +96,7 @@
       <div class="ledger-head">
         <div>
           <h2>Every issue</h2>
-          <p class="panel-sub">P/E at the top of the price band · GMP as a share of the top price · Select a row for the case for and against</p>
+          <p class="panel-sub">Figures in red miss the filter · Select a row for the case for and against</p>
         </div>
         <div class="seg" role="group" aria-label="Filter issues" id="seg">
           <button type="button" data-f="all" aria-pressed="true">All<span class="count" data-c="all"></span></button>
@@ -99,12 +111,14 @@
             <tr>
               <th>Company</th>
               <th>Status</th>
-              <th class="hide-sm">Bidding</th>
-              <th class="hide-sm">Price band</th>
-              <th class="num hide-sm">Issue, ₹ cr</th>
-              <th class="num hide-sm">P/E</th>
-              <th class="num">GMP</th>
-              <th class="hide-sm">Our read</th>
+              <th class="hide-md">Bidding</th>
+              <th class="num" title="Share of the issue that is new shares">Fresh<span class="th-rule">&gt;50%</span></th>
+              <th class="num hide-sm">D/E<span class="th-rule">&lt;0.4</span></th>
+              <th class="num hide-sm">ROE<span class="th-rule">≥20%</span></th>
+              <th class="num hide-sm">PAT margin<span class="th-rule">≥11%</span></th>
+              <th class="num">Subscribed<span class="th-rule">≥60x</span></th>
+              <th class="num hide-md">GMP</th>
+              <th class="hide-md">Our read</th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
@@ -114,22 +128,27 @@
 
     <section class="method" id="method">
       <div>
-        <h2>The six checks</h2>
+        <h2>The filters</h2>
+        <p>A listing-day framework drawn from a review of about 70 Indian IPOs in 2024. Each issue is scored on the five company filters. The market is judged once for the whole week.</p>
         <dl>
-          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Profitable</dt><dd>Net profit in FY26</dd>
-          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Fair price</dt><dd>P/E or price-to-book at or below listed peers, per independent reviews</dd>
-          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Cash backs profit</dt><dd>Operating cash flow positive in the latest period</dd>
-          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Fresh money</dt><dd>Over half the issue is new shares, so cash goes to the company</dd>
-          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Growing</dt><dd>Revenue growing more than 20% a year</dd>
-          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Demand</dt><dd>GMP above 10% or more than 3x subscribed</dd>
+          <dt>Market</dt><dd>A bull market raises the odds of listing-day gains</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Fresh issue</dt><dd>Reject if offer for sale is the larger part. Investors read a big OFS as insiders exiting</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Low debt</dt><dd>Debt-to-equity under 0.4. The top 10 had a median of 0.38, the bottom 10 had 0.67</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>ROE</dt><dd>Return on equity of 20% or more</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>PAT margin</dt><dd>Net profit margin of 11% or more</dd>
+          <dt><span class="strip" aria-hidden="true"><i class="y"></i></span>Subscription</dt><dd>Over 60x subscribed. Wait and apply on the last day</dd>
         </dl>
+        <p class="ignored">Ignored on purpose: issue size, brand name, P/E and price-to-book. None of them predicted listing-day returns.</p>
       </div>
       <div>
         <h2>Read this first</h2>
-        <p>Compiled on 8 Dec 2026 from IPO trackers, broker notes and news. Sources often disagree on grey-market premium and subscription figures, and the checks are a rule of thumb, not a rating. This is a research aid, not investment advice.</p>
-        <p>For issues still open, institutional (QIB) bidding on the last day is usually the best single signal. Confirm final dates and terms on NSE, BSE or the registrar before you bid.</p>
-        <h2 style="margin-top:24px">Sources</h2>
-        <ul class="sources" id="sources"></ul>
+        <p>Compiled on 8 Dec 2026 from IPO trackers, prospectus summaries and news. Sources often disagree on debt-to-equity, ROE and subscription, and this page uses the more cautious figure. For lenders like Veritas and InCred, high debt is normal for the business, so treat that filter loosely.</p>
+        <p>These filters are tuned for listing-day gains, not long-term holding. This is a research aid, not investment advice. Confirm final terms on NSE, BSE or the registrar before you bid.</p>
+        <h2 class="sources-h">Sources</h2>
+        <ul class="sources" id="sources">
+          <li><a href="https://www.theweek.in/news/biz-tech/2026/12/07/indian-stock-markets-close-higher-led-by-tech-stocks.html" target="_blank" rel="noopener">Market · theweek.in</a></li>
+          <li><a href="https://www.quantsapp.com/fii-dii" target="_blank" rel="noopener">FII flows · quantsapp.com</a></li>
+        </ul>
       </div>
     </section>
 

@@ -1,9 +1,25 @@
 (() => {
   const AS_OF = '2026-12-08';
+  const pct = (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
+  // The five listing-day filters. Market condition is judged once for the whole page.
   const CHECKS = [
-    ['chk_profit', 'Profitable'], ['chk_value', 'Fair price'], ['chk_cash', 'Cash backs profit'],
-    ['chk_fresh', 'Fresh money'], ['chk_growth', 'Growing'], ['chk_demand', 'Demand']
+    { k: 'fresh', label: 'Mostly fresh issue', rule: 'over 50% new shares',
+      test: (r) => r.fresh_pct == null ? null : r.fresh_pct > 50,
+      show: (r) => r.fresh_pct == null ? '—' : pct(r.fresh_pct) },
+    { k: 'de', label: 'Low debt', rule: 'debt-to-equity under 0.4',
+      test: (r) => r.de == null ? null : r.de < 0.4,
+      show: (r) => r.de == null ? '—' : `${r.de.toFixed(2)}×` },
+    { k: 'roe', label: 'ROE 20%+', rule: 'return on equity at least 20%',
+      test: (r) => r.roe != null ? r.roe >= 20 : r.loss ? false : null,
+      show: (r) => r.roe != null ? pct(r.roe) : r.loss ? 'Loss' : '—' },
+    { k: 'pat', label: 'PAT margin 11%+', rule: 'net profit margin at least 11%',
+      test: (r) => r.pat_margin != null ? r.pat_margin >= 11 : r.loss ? false : null,
+      show: (r) => r.pat_margin != null ? pct(r.pat_margin) : r.loss ? 'Loss' : '—' },
+    { k: 'sub', label: '60x+ subscribed', rule: 'final subscription above 60x',
+      test: (r) => r.subscription_x == null ? null : r.subscription_x >= 60,
+      show: (r) => r.subscription_x == null ? '—' : `${r.subscription_x}x` }
   ];
+  const N = CHECKS.length;
   const SVGNS = 'http://www.w3.org/2000/svg';
   const ICON = {
     y: '<path d="M20 6 9 17l-5-5"/>',
@@ -43,24 +59,25 @@
     soon: (r) => r.status === 'Listing soon',
     pipeline: (r) => r.status === 'Pipeline 2027'
   };
+  const cls = (v) => v === true ? 'y' : v === false ? 'n' : 'u';
 
   const score = (r) => {
-    const v = CHECKS.map(([k]) => r[k]);
+    const v = CHECKS.map((c) => c.test(r));
     return {
-      passed: v.filter((x) => x === 1).length,
-      failed: v.filter((x) => x === 0).length,
-      unknown: v.filter((x) => x === null || x === undefined).length
+      v,
+      passed: v.filter((x) => x === true).length,
+      failed: v.filter((x) => x === false).length,
+      unknown: v.filter((x) => x === null).length
     };
   };
   const strip = (r) => {
     const s = el('span', 'strip');
     s.setAttribute('role', 'img');
-    const sc = r._s;
-    s.setAttribute('aria-label', `${sc.passed} of 6 checks passed, ${sc.failed} failed, ${sc.unknown} no data`);
-    CHECKS.forEach(([k]) => s.append(el('i', r[k] === 1 ? 'y' : r[k] === 0 ? 'n' : 'u')));
+    s.setAttribute('aria-label', `${r._s.passed} of ${N} filters passed, ${r._s.failed} failed, ${r._s.unknown} no data`);
+    r._s.v.forEach((v) => s.append(el('i', cls(v))));
     return s;
   };
-  const rank = (a, b) => b._s.passed - a._s.passed || a._s.unknown - b._s.unknown || a.company.localeCompare(b.company);
+  const rank = (a, b) => b._s.passed - a._s.passed || a._s.failed - b._s.failed || a.company.localeCompare(b.company);
 
   let data = [];
   let filter = 'all';
@@ -84,26 +101,35 @@
 
   function renderHead() {
     const live = data.filter(isLive);
-    const strong = live.filter((r) => r._s.passed >= 4).sort(rank);
     const best = live.slice().sort(rank)[0];
-    const gmp = live.filter((r) => r.gmp_pct !== null).sort((a, b) => b.gmp_pct - a.gmp_pct)[0];
+    const subbed = data.filter((r) => r.subscription_x != null).sort((a, b) => b.subscription_x - a.subscription_x)[0];
+    const soon = data.filter((r) => r.status === 'Listing soon').sort(rank)[0];
     const next = data.filter((r) => r.listing_date && r.listing_date >= AS_OF).sort((a, b) => a.listing_date.localeCompare(b.listing_date))[0];
+    const clears = live.filter((r) => r._s.passed >= 4);
 
     const lede = document.getElementById('lede');
-    lede.replaceChildren(
-      document.createTextNode(`${live.length} mainboard issues are open or open this week. `),
-      el('b', null, strong.length === 0 ? 'None' : strong.length === 1 ? 'Only one' : String(strong.length)),
-      document.createTextNode(` ${strong.length === 1 ? 'passes' : 'pass'} four of our six checks: `),
-      el('b', null, best ? best.company : '—'),
-      document.createTextNode('. Most of the rest are either richly priced, loss-making or short on public data.')
-    );
+    const parts = [document.createTextNode(`${live.length} mainboard issues are open or open this week. `)];
+    if (clears.length) {
+      parts.push(el('b', null, clears.map((r) => r.company).join(', ')), document.createTextNode(` ${clears.length === 1 ? 'clears' : 'clear'} four or more of the five filters. `));
+    } else if (best) {
+      parts.push(document.createTextNode('None clears four of the five filters yet. '), el('b', null, best.company),
+        document.createTextNode(` comes closest at ${best._s.passed} of ${N}`));
+      const subFails = best._s.v[4] === false;
+      parts.push(document.createTextNode(subFails ? `, but drew only ${best.subscription_x}x subscription. ` : '. '));
+    }
+    if (soon) {
+      parts.push(el('b', null, soon.company), document.createTextNode(`, listing ${fmtDate(soon.listing_date)}, passes ${soon._s.passed} of ${N}.`));
+    }
+    lede.replaceChildren(...parts);
 
     document.getElementById('s-active').textContent = live.length;
-    document.getElementById('s-strong').textContent = strong.length;
-    document.getElementById('s-strong-sub').textContent = strong.map((r) => r.company).join(', ') || 'None this week';
-    if (gmp) {
-      document.getElementById('s-gmp').textContent = `+${gmp.gmp_pct.toFixed(1)}%`;
-      document.getElementById('s-gmp-sub').textContent = gmp.company;
+    if (best) {
+      document.getElementById('s-best').textContent = `${best._s.passed}/${N}`;
+      document.getElementById('s-best-sub').textContent = best.company;
+    }
+    if (subbed) {
+      document.getElementById('s-sub').textContent = `${subbed.subscription_x}x`;
+      document.getElementById('s-sub-sub').textContent = subbed.company;
     }
     if (next) {
       document.getElementById('s-next').textContent = fmtDate(next.listing_date);
@@ -118,9 +144,9 @@
       const li = el('li');
       const b = el('button');
       b.type = 'button';
-      const score = el('span', 'short-score');
-      score.append(strip(r), el('span', null, `${r._s.passed}/6`));
-      b.append(el('span', 'short-rank', String(i + 1).padStart(2, '0')), el('span', 'short-name', r.company), score, el('span', 'short-view', r.view));
+      const sc = el('span', 'short-score');
+      sc.append(strip(r), el('span', null, `${r._s.passed}/${N}`));
+      b.append(el('span', 'short-rank', String(i + 1).padStart(2, '0')), el('span', 'short-name', r.company), sc, el('span', 'short-view', r.view));
       b.addEventListener('click', () => focusRow(r.company));
       li.append(b);
       ol.append(li);
@@ -157,8 +183,7 @@
   function renderRows() {
     const tbody = document.getElementById('rows');
     tbody.replaceChildren();
-    const rows = data.filter(FILTERS[filter]);
-    rows.forEach((r) => {
+    data.filter(FILTERS[filter]).forEach((r) => {
       const isOpen = openRow === r.company;
       const tr = el('tr', 'row' + (isOpen ? ' is-open' : ''));
       tr.dataset.key = r.company;
@@ -180,15 +205,23 @@
 
       const span = [fmtDate(r.open_date), fmtDate(r.close_date)];
       const bid = span[0] && span[1] ? `${span[0]} – ${span[1]}` : span[0] ? `From ${span[0]}` : span[1] ? `Until ${span[1]}` : '—';
-      const c3 = el('td', 'mono hide-sm' + (bid === '—' ? ' dim' : ''), bid);
-      const c4 = el('td', 'mono hide-sm', r.price_band);
-      const c5 = el('td', 'num hide-sm' + (r.issue_cr == null ? ' dim' : ''), r.issue_cr == null ? '—' : fmtNum(r.issue_cr));
-      const c6 = el('td', 'num hide-sm' + (r.pe == null ? ' dim' : ''), r.pe == null ? '—' : `${r.pe.toFixed(1)}×`);
-      const c7 = el('td', 'num' + (r.gmp_pct == null ? ' dim' : ''), r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%`);
-      const c8 = el('td', 'read hide-sm', r.view);
-      tr.append(c1, c2, c3, c4, c5, c6, c7, c8);
+      const c3 = el('td', 'mono hide-md' + (bid === '—' ? ' dim' : ''), bid);
+      tr.append(c1, c2, c3);
 
-      const toggle = () => { openRow = openRow === r.company ? null : r.company; renderRows(); const t = document.querySelector(`tr.row[data-key="${CSS.escape(r.company)}"]`); if (t) t.focus({ preventScroll: true }); };
+      CHECKS.forEach((c, i) => {
+        const v = r._s.v[i];
+        const hide = c.k === 'sub' || c.k === 'fresh' ? '' : ' hide-sm';
+        tr.append(el('td', `num metric v-${cls(v)}${hide}`, c.show(r)));
+      });
+      tr.append(el('td', 'num hide-md' + (r.gmp_pct == null ? ' dim' : ''), r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%`));
+      tr.append(el('td', 'read hide-md', r.view));
+
+      const toggle = () => {
+        openRow = openRow === r.company ? null : r.company;
+        renderRows();
+        const t = document.querySelector(`tr.row[data-key="${CSS.escape(r.company)}"]`);
+        if (t) t.focus({ preventScroll: true });
+      };
       tr.addEventListener('click', toggle);
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
       tbody.append(tr);
@@ -196,17 +229,23 @@
       const dt = el('tr', 'detail');
       dt.hidden = !isOpen;
       const td = el('td');
-      td.colSpan = 8;
+      td.colSpan = 3 + N + 2;
       const grid = el('div', 'detail-grid');
 
       const checks = el('ul', 'checks');
-      CHECKS.forEach(([k, label]) => {
-        const v = r[k];
-        const cls = v === 1 ? 'y' : v === 0 ? 'n' : 'u';
-        const li = el('li', cls);
-        li.append(icon(cls), document.createTextNode(v === null || v === undefined ? `${label} · no data` : label));
+      CHECKS.forEach((c, i) => {
+        const v = r._s.v[i];
+        const li = el('li', cls(v));
+        li.append(icon(cls(v)), el('span', null, c.label), el('span', 'check-val', c.show(r)));
         checks.append(li);
       });
+      const facts = [r.price_band && r.price_band !== 'Not set' ? `Price band ${r.price_band}` : null,
+        r.issue_cr != null ? `Issue ₹${fmtNum(r.issue_cr)} cr` : null,
+        r.pe != null ? `P/E ${r.pe.toFixed(1)}×` : null].filter(Boolean).join(' · ');
+      const checksBox = el('div');
+      checksBox.append(checks);
+      if (facts) checksBox.append(el('p', 'facts', facts));
+
       const forBox = el('div');
       forBox.append(el('h3', null, 'The case for'), el('p', null, r.thesis));
       const against = el('div');
@@ -218,7 +257,7 @@
         a.append(icon('ext'));
         against.append(a);
       }
-      grid.append(checks, forBox, against);
+      grid.append(checksBox, forBox, against);
       td.append(grid);
       dt.append(td);
       tbody.append(dt);
@@ -231,7 +270,7 @@
     data.forEach((r) => { const u = safeUrl(r.source_url); if (u && !seen.has(u)) seen.set(u, r.company); });
     seen.forEach((company, u) => {
       const li = el('li');
-      const a = el('a', null, `${company} — ${new URL(u).hostname.replace(/^www\./, '')}`);
+      const a = el('a', null, `${company} · ${new URL(u).hostname.replace(/^www\./, '')}`);
       a.href = u; a.target = '_blank'; a.rel = 'noopener';
       li.append(a);
       ul.append(li);
@@ -255,7 +294,7 @@
     svg.setAttribute('width', W);
     svg.setAttribute('height', H);
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Timeline of bidding windows and listing dates for each IPO, 3 to 18 December 2026');
+    svg.setAttribute('aria-label', 'Timeline of bidding windows and listing dates for each IPO, December 2026');
     box.append(svg);
     const mk = (tag, attrs, parent = svg) => {
       const n = document.createElementNS(SVGNS, tag);
@@ -264,15 +303,13 @@
       return n;
     };
 
-    // Label column from the widest name as drawn
     let labelW = 0;
-    const probes = rows.map((r) => {
+    rows.forEach((r) => {
       const t = mk('text', { class: 'tl-name', x: 0, y: -100 });
       t.textContent = r.company;
       labelW = Math.max(labelW, t.getComputedTextLength());
-      return t;
+      t.remove();
     });
-    probes.forEach((t) => t.remove());
     labelW = Math.min(labelW, narrow ? 120 : 200);
 
     const days = rows.flatMap((r) => [r.open_date, r.close_date, r.listing_date]).filter(Boolean).map(toDay);
@@ -280,19 +317,19 @@
     const x0 = labelW + 16, x1 = W - 8;
     const x = (d) => x0 + (d - d0) / (d1 - d0) * (x1 - x0);
 
-    // Day grid and labels
     const step = (x1 - x0) / (d1 - d0) < 28 ? 3 : 1;
+    const todayD = toDay(AS_OF);
     for (let d = Math.ceil(d0); d <= d1; d++) {
       const dt = new Date(d * 864e5);
       const iso = dt.toISOString().slice(0, 10);
       const idx = d - Math.ceil(d0);
       mk('line', { class: 'tl-grid', x1: x(d), x2: x(d), y1: top - 6, y2: H });
-      if (idx % step === 0 && iso !== AS_OF) {
+      if (idx % step === 0 && Math.abs(d - todayD) > (step === 1 ? 0 : 1)) {
         const t = mk('text', { x: x(d), y: 12, 'text-anchor': 'middle' });
         t.textContent = idx === 0 || dt.getUTCDate() === 1 ? fmtDate(iso) : String(dt.getUTCDate());
       }
     }
-    const tx = x(toDay(AS_OF));
+    const tx = x(todayD);
     mk('line', { class: 'tl-todayline', x1: tx, x2: tx, y1: 18, y2: H });
     const tt = mk('text', { class: 'tl-today', x: tx, y: 12, 'text-anchor': 'middle' });
     tt.textContent = 'Today';
@@ -311,25 +348,24 @@
         while (s.length > 4 && name.getComputedTextLength() > labelW) { s = s.slice(0, -1); name.textContent = s.trimEnd() + '…'; }
       }
       const a = toDay(r.open_date || r.close_date), b = toDay(r.close_date || r.open_date);
-      const short = isLive(r) && r._s.passed >= 4;
+      const lead = r._s.passed >= 3;
       const bx = x(a - 0.4), bw = Math.max(6, x(b + 0.4) - x(a - 0.4));
       if (r.listing_date) {
         const lx = x(toDay(r.listing_date));
         mk('line', { class: 'tl-tail', x1: bx + bw, x2: lx - 5, y1: y + rowH / 2, y2: y + rowH / 2 }, g);
         mk('circle', { class: 'tl-list', cx: lx, cy: y + rowH / 2, r: 4 }, g);
       }
-      mk('rect', { class: 'tl-bar' + (short ? ' is-short' : ''), x: bx, y: y + 8, width: bw, height: rowH - 16, rx: 3 }, g);
+      mk('rect', { class: 'tl-bar' + (lead ? ' is-short' : ''), x: bx, y: y + 8, width: bw, height: rowH - 16, rx: 3 }, g);
       const hit = mk('rect', { class: 'tl-row-hit', x: 0, y, width: W, height: rowH }, g);
 
       const show = (ev) => {
         tip.replaceChildren(el('b', null, r.company));
-        const lines = [
+        [
           r.open_date ? `Opens ${fmtDate(r.open_date)}` : 'Open date not confirmed',
           r.close_date ? `Closes ${fmtDate(r.close_date)}` : 'Close date not confirmed',
           r.listing_date ? `Lists ${fmtDate(r.listing_date)}` : 'Listing date not set',
-          `${r._s.passed} of 6 checks passed`
-        ];
-        lines.forEach((l) => tip.append(el('div', null, l)));
+          `${r._s.passed} of ${N} filters passed`
+        ].forEach((l) => tip.append(el('div', null, l)));
         const rect = box.getBoundingClientRect();
         const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
         tip.classList.add('is-on');

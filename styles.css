@@ -256,6 +256,38 @@ tr.detail[hidden] { display: none; }
 
 .err { color: var(--fg-3); font-size: 13px; padding: 24px 0; }
 
+/* Market band */
+.market {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  margin-bottom: 24px;
+}
+.market-verdict { display: grid; gap: 4px; }
+.market-tag { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--fg-3); }
+.market-verdict strong { font-weight: 500; font-size: 16px; line-height: 24px; }
+.market-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; color: var(--fg-2); font-size: 13px; }
+.market-facts li { padding-left: 16px; border-left: 1px solid var(--line); }
+.market-facts .mono { display: block; color: var(--fg); font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+
+/* Filter values */
+.th-rule { display: block; font-family: var(--mono); font-size: 11px; line-height: 14px; color: var(--fg-3); opacity: 0.8; }
+td.metric { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.v-y { color: var(--fg); }
+td.v-n { color: var(--neg); }
+td.v-u { color: var(--fg-3); }
+.checks li { justify-content: flex-start; }
+.check-val { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--fg-3); padding-left: 12px; }
+.checks .n .check-val { color: var(--neg); }
+.facts { margin: 12px 0 0 !important; font-family: var(--mono); font-size: 12px !important; line-height: 16px !important; color: var(--fg-3) !important; }
+.ignored { margin-top: 16px !important; color: var(--fg-3); }
+.sources-h { margin-top: 24px; }
+
 /* Load */
 @media (prefers-reduced-motion: no-preference) {
   .enter { animation: rise 420ms var(--ease) both; }
@@ -270,6 +302,8 @@ tr.detail[hidden] { display: none; }
 
 /* Responsive */
 @media (max-width: 1080px) {
+  .hide-md { display: none; }
+  .market { grid-template-columns: 1fr; gap: 12px; }
   .grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; }
@@ -292,5 +326,8 @@ tr.detail[hidden] { display: none; }
   .detail-grid { grid-template-columns: 1fr; gap: 16px; }
   .method { grid-template-columns: 1fr; gap: 32px; }
   .sources { columns: 1; }
+  .market { padding: 16px; }
+  .market-facts { grid-template-columns: 1fr; gap: 8px; }
+  .market-facts li { padding-left: 12px; }
   .seg { overflow-x: auto; max-width: 100%; }
 }
