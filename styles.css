@@ -456,3 +456,22 @@ td.kushal { white-space: nowrap; }
   .card-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card-score { grid-template-columns: 64px auto 32px 1fr; }
 }
+
+/* Health gauge */
+.gauge { width: 120px; height: 68px; display: block; flex: none; overflow: visible; }
+.gauge-sm { width: 48px; height: 28px; }
+.g-seg { fill: none; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 560ms var(--ease) var(--d); }
+.gauge.is-in .g-seg { stroke-dashoffset: 0; }
+.g-s.g-y { stroke: var(--accent); }
+.g-k.g-y { stroke: var(--fg); }
+.g-n { stroke: var(--neg); opacity: 0.55; }
+.g-u { stroke: var(--line-strong); }
+.g-num { fill: var(--fg-2); font-family: var(--mono); font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.gauge-sm .g-num { font-size: 26px; }
+.g-num.is-good { fill: var(--accent); }
+.g-num.is-low { fill: var(--fg-3); }
+.g-label { fill: var(--fg-3); font-family: var(--sans); font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { .g-seg { transition: none; stroke-dashoffset: 0; } }
+.card-body { display: flex; align-items: center; gap: 20px; }
+.card-body .card-scores { flex: 1; min-width: 0; }
+.co .gauge-sm { margin-left: auto; }

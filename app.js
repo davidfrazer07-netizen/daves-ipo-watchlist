@@ -292,7 +292,7 @@
       const co = el('div', 'co');
       const names = el('div');
       names.append(el('div', 'co-name', r.company), el('div', 'co-sector', r.sector));
-      co.append(icon('chev', 'chev'), names, strip(r));
+      co.append(icon('chev', 'chev'), names, gauge(r, 'sm'));
       c1.append(co);
 
       const c2 = el('td');
@@ -460,6 +460,53 @@
     });
   }
 
+
+  // ---- Semicircle health gauge: outer ring = your 5 filters, inner ring = Kushal's 6 checks ----
+  const health = (r) => Math.round((r._s.passed + r._k.passed) / (N + KN) * 100);
+  function gauge(r, size) {
+    const sm = size === 'sm';
+    const cx = 60, cy = 60, gapDeg = 4;
+    const pt = (R, deg) => { const a = deg * Math.PI / 180; return [cx + R * Math.cos(a), cy - R * Math.sin(a)]; };
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 120 68');
+    svg.setAttribute('class', 'gauge' + (sm ? ' gauge-sm' : ''));
+    const h = health(r);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Health ${h}%: ${r._s.passed} of ${N} filters, ${r._k.passed} of ${KN} Kushal checks`);
+    const ring = (vals, R, w, kind) => {
+      const n = vals.length, span = (180 - gapDeg * (n - 1)) / n;
+      vals.forEach((v, i) => {
+        const a0 = 180 - i * (span + gapDeg), a1 = a0 - span;
+        const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1);
+        const p = document.createElementNS(SVGNS, 'path');
+        p.setAttribute('d', `M${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`);
+        p.setAttribute('class', `g-seg g-${kind} g-${cls(v)}`);
+        p.setAttribute('stroke-width', w);
+        p.setAttribute('pathLength', '1');
+        p.style.setProperty('--d', (i * 70 + (kind === 'k' ? 120 : 0)) + 'ms');
+        svg.append(p);
+      });
+    };
+    ring(r._s.v, 52, 9, 's');
+    ring(r._k.v, 38, 7, 'k');
+    const t = document.createElementNS(SVGNS, 'text');
+    t.setAttribute('x', cx); t.setAttribute('y', sm ? 62 : 56);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('class', 'g-num' + (h >= 55 ? ' is-good' : h < 25 ? ' is-low' : ''));
+    t.textContent = sm ? h : `${h}%`;
+    svg.append(t);
+    if (!sm) {
+      const l = document.createElementNS(SVGNS, 'text');
+      l.setAttribute('x', cx); l.setAttribute('y', 67);
+      l.setAttribute('text-anchor', 'middle');
+      l.setAttribute('class', 'g-label');
+      l.textContent = 'health';
+      svg.append(l);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add('is-in')));
+    return svg;
+  }
+
   // ---- Cards for this week's issues ----
   const miniStrip = (vals, label) => {
     const s = el('span', 'strip');
@@ -486,6 +533,7 @@
       when.append(el('div', 'bid-when', plan.when), el('div', 'bid-note', plan.note));
       head.append(names, when);
 
+      const body = el('div', 'card-body');
       const scores = el('div', 'card-scores');
       const s1 = el('div', 'card-score');
       s1.append(el('span', 'card-score-label', 'Your filters'), miniStrip(r._s.v, `${r._s.passed} of ${N} filters passed`), el('span', 'card-score-num', `${r._s.passed}/${N}`));
@@ -500,7 +548,8 @@
         metrics.append(d);
       });
 
-      card.append(head, scores, metrics, el('p', 'card-read', r.view));
+      body.append(gauge(r), scores);
+      card.append(head, body, metrics, el('p', 'card-read', r.view));
       if (isOpen) {
         const d = detailGrid(r, plan);
         d.classList.add('card-detail');
