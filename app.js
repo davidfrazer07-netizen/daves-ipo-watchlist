@@ -496,7 +496,7 @@
       const metrics = el('dl', 'card-metrics');
       CHECKS.forEach((c, i) => {
         const d = el('div', 'v-' + cls(r._s.v[i]));
-        d.append(el('dt', null, c.label.replace('Mostly fresh issue', 'Fresh issue').replace(' subscribed', '')), el('dd', 'mono', c.show(r)));
+        d.append(el('dt', null, { fresh: 'Fresh', de: 'D/E', roe: 'ROE', pat: 'PAT margin', sub: 'Subscribed' }[c.k]), el('dd', 'mono', c.show(r)));
         metrics.append(d);
       });
 
