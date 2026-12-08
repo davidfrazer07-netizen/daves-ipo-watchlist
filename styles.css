@@ -583,3 +583,5 @@ td.strength { white-space: nowrap; }
 /* Touch: make every tappable thing respond on phones */
 .seg button, .card, tr.row, .cd-co, .hr button, .rail-toggle { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .seg button { cursor: pointer; }
+
+.method { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-bottom: 64px; }

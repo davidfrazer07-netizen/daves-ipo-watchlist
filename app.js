@@ -408,6 +408,7 @@
 
   function renderSources() {
     const ul = document.getElementById('sources');
+    if (!ul) return;
     const seen = new Map();
     data.forEach((r) => { const u = safeUrl(r.source_url); if (u && !seen.has(u)) seen.set(u, r.company); });
     seen.forEach((company, u) => {
