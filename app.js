@@ -1,50 +1,46 @@
 (() => {
   const AS_OF = '2026-12-08';
   const pct = (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
-  // The five listing-day filters. Market condition is judged once for the whole page.
+  // One rule set: company quality, how the issue is built, and how the money is behaving.
+  // Market condition is judged once for the whole page.
   const CHECKS = [
-    { k: 'fresh', label: 'Mostly fresh issue', rule: 'over 50% new shares',
+    { k: 'fresh', label: 'Mostly fresh issue', short: 'Fresh',
       test: (r) => r.fresh_pct == null ? null : r.fresh_pct > 50,
       show: (r) => r.fresh_pct == null ? '—' : pct(r.fresh_pct) },
-    { k: 'de', label: 'Low debt', rule: 'debt-to-equity under 0.4',
+    { k: 'de', label: 'Low debt', short: 'D/E',
       test: (r) => r.de == null ? null : r.de < 0.4,
       show: (r) => r.de == null ? '—' : `${r.de.toFixed(2)}×` },
-    { k: 'roe', label: 'ROE 20%+', rule: 'return on equity at least 20%',
+    { k: 'roe', label: 'ROE 20%+', short: 'ROE',
       test: (r) => r.roe != null ? r.roe >= 20 : r.loss ? false : null,
       show: (r) => r.roe != null ? pct(r.roe) : r.loss ? 'Loss' : '—' },
-    { k: 'pat', label: 'PAT margin 11%+', rule: 'net profit margin at least 11%',
+    { k: 'pat', label: 'PAT margin 11%+', short: 'PAT',
       test: (r) => r.pat_margin != null ? r.pat_margin >= 11 : r.loss ? false : null,
       show: (r) => r.pat_margin != null ? pct(r.pat_margin) : r.loss ? 'Loss' : '—' },
-    { k: 'sub', label: '60x+ subscribed', rule: 'final subscription above 60x',
+    { k: 'sub', label: '60x+ subscribed', short: 'Subs',
       test: (r) => r.subscription_x == null ? null : r.subscription_x >= 60,
-      show: (r) => r.subscription_x == null ? '—' : `${r.subscription_x}x` }
+      show: (r) => r.subscription_x == null ? '—' : `${r.subscription_x}x` },
+    { k: 'gmp', label: 'GMP 10%+', short: 'GMP',
+      test: (r) => r.gmp_pct == null ? null : r.gmp_pct >= 10,
+      show: (r) => r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%` },
+    { k: 'anchor', label: 'Strong anchor book', short: 'Anchors',
+      test: (r) => r.anchor_ok ?? null,
+      show: (r) => r.anchor_ok == null ? '—' : r.anchor_ok ? 'Strong' : 'Weak',
+      note: (r) => r.anchor || 'Look for about 55–60% from Indian funds across many schemes, plus large foreign funds' },
+    { k: 'qib', label: 'Institutional demand', short: 'QIB',
+      test: (r) => r.qib_ok ?? null,
+      show: (r) => r.qib_ok == null ? '—' : r.qib_ok ? 'Strong' : 'Weak',
+      note: (r) => r.qib || 'Check the institutional (QIB) figure on the last day' },
+    { k: 'promoter', label: 'Clean promoter', short: 'Promoter',
+      test: (r) => r.promoter_ok ?? null,
+      show: (r) => r.promoter_ok == null ? '—' : r.promoter_ok ? 'Clean' : 'Cases',
+      note: (r) => r.promoter_cases || 'Search the promoter’s name with fraud, GST, income tax and police cases' },
+    { k: 'peers', label: 'P/E below peers', short: 'P/E',
+      test: (r) => r.peers_ok ?? null,
+      show: (r) => r.peers_ok == null ? '—' : r.peers_ok ? 'Below' : 'Above',
+      note: (r) => r.peers || 'Compare with listed peers' }
   ];
   const N = CHECKS.length;
-  // Kushal's method, from the podcast: market mood and quality of the money, not ratios.
-  const KCHECKS = [
-    { label: 'GMP 10%+', test: (r) => r.gmp_pct == null ? null : r.gmp_pct >= 10,
-      show: (r) => r.gmp_pct == null ? 'No GMP yet. Average the top three trackers' : `+${r.gmp_pct.toFixed(1)}%` },
-    { label: 'Anchor book', test: (r) => r.anchor_ok ?? null,
-      show: (r) => r.anchor || 'Want about 55–60% from Indian funds across many schemes, plus large foreign funds' },
-    { label: 'QIB demand', test: (r) => r.qib_ok ?? null,
-      show: (r) => r.qib || 'Check the institutional (QIB) figure on the last day' },
-    { label: 'Clean promoter', test: (r) => r.promoter_ok ?? null,
-      show: (r) => r.promoter_cases || 'Search the promoter’s name with fraud, GST, income tax and police cases' },
-    { label: 'P/E below peers', test: (r) => r.peers_ok ?? null,
-      show: (r) => r.peers || 'Compare with listed peers' },
-    { label: 'Profitable', test: (r) => r.loss ? false : (r.fy26_pat_cr != null || r.pat_margin != null) ? true : null,
-      show: (r) => r.loss ? 'Loss-making. Kushal avoids these' : (r.fy26_pat_cr != null || r.pat_margin != null) ? 'Yes' : 'Not known' }
-  ];
-  const KN = KCHECKS.length;
-  const kscore = (r) => {
-    const v = KCHECKS.map((c) => c.test(r));
-    const passed = v.filter((x) => x === true).length, failed = v.filter((x) => x === false).length, unknown = v.filter((x) => x === null).length;
-    const verdict = r.loss || r.promoter_ok === false ? 'Avoid'
-      : passed >= 4 && failed <= 1 ? 'Apply'
-      : passed >= 3 && failed === 0 ? 'Promising'
-      : unknown >= 4 ? 'Too little data' : 'Watch';
-    return { v, passed, failed, unknown, verdict };
-  };
+  const TABLE_KEYS = ['fresh', 'de', 'roe', 'pat', 'sub', 'gmp'];
   const APPLY = 'If you can, apply as a big HNI (over ₹10 lakh). Your odds are roughly 1 in (big-HNI subscription ÷ 5), and a win is worth about ₹2 lakh. Otherwise apply one minimum retail lot from each family member’s demat. Extra lots in one name do not raise your odds. Skip small HNI, which has the worst odds.';
   const SELL = 'Sell on listing day. Most mainboard IPOs fall back and build a base after listing.';
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -95,8 +91,11 @@
     const day = today ? 'today' : `on ${fmtDay(r.close_date)}`;
     const fails = r._s.v.slice(0, 4).filter((v) => v === false).length;
     const sub = r.subscription_x;
+    if (r.loss || r.promoter_ok === false) {
+      return { k: 'skip', when, note: 'Skip', long: `The last day is ${day}, but ${r.loss ? 'the company is loss-making' : 'the promoter faces serious cases'}, which the risk rules rule out.` };
+    }
     if (fails >= 3) {
-      return { k: 'skip', when, note: `Skip, fails ${fails} of 4`, long: `The last day is ${day}, but it fails ${fails} of the 4 company filters, so subscription alone should not change the call.` };
+      return { k: 'skip', when, note: `Skip, fails ${fails} of 4`, long: `The last day is ${day}, but it fails ${fails} of the 4 company-quality rules, so subscription alone should not change the call.` };
     }
     if (sub != null && sub >= 60) {
       return { k: 'go', when, note: `Already ${sub}x`, long: `The last day is ${day}. It is already ${sub}x subscribed, so bid before 4 pm.` };
@@ -118,17 +117,19 @@
 
   const score = (r) => {
     const v = CHECKS.map((c) => c.test(r));
-    return {
-      v,
-      passed: v.filter((x) => x === true).length,
-      failed: v.filter((x) => x === false).length,
-      unknown: v.filter((x) => x === null).length
-    };
+    const passed = v.filter((x) => x === true).length, failed = v.filter((x) => x === false).length, unknown = v.filter((x) => x === null).length;
+    const verdict = r.loss || r.promoter_ok === false ? 'Avoid'
+      : passed >= 6 && failed <= 2 ? 'Strong'
+      : failed >= 4 ? 'Weak'
+      : passed >= 4 && failed <= 2 ? 'Promising'
+      : unknown >= 6 ? 'Too little data' : 'Mixed';
+    return { v, passed, failed, unknown, verdict, pct: Math.round(passed / N * 100) };
   };
+  const vcls = (r) => 'vd-' + r._s.verdict.toLowerCase().replace(/\s+/g, '-');
   const strip = (r) => {
     const s = el('span', 'strip');
     s.setAttribute('role', 'img');
-    s.setAttribute('aria-label', `${r._s.passed} of ${N} filters passed, ${r._s.failed} failed, ${r._s.unknown} no data`);
+    s.setAttribute('aria-label', `${r._s.passed} of ${N} rules passed, ${r._s.failed} failed, ${r._s.unknown} no data`);
     r._s.v.forEach((v) => s.append(el('i', cls(v))));
     return s;
   };
@@ -141,16 +142,14 @@
   fetch('ipos.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((rows) => {
-      data = rows.map((r) => ({ ...r, _s: score(r), _k: kscore(r) }));
+      data = rows.map((r) => ({ ...r, _s: score(r) }));
       renderHead();
       renderCountdown();
-      renderAgree();
       renderCounts();
       renderRows();
       renderSources();
       renderTimeline();
       new ResizeObserver(() => renderTimeline()).observe(document.getElementById('timeline'));
-      new ResizeObserver(() => renderAgree()).observe(document.getElementById('agree'));
       setInterval(renderCountdown, 30000);
     })
     .catch(() => {
@@ -163,26 +162,25 @@
     const subbed = data.filter((r) => r.subscription_x != null).sort((a, b) => b.subscription_x - a.subscription_x)[0];
     const soon = data.filter((r) => r.status === 'Listing soon').sort(rank)[0];
     const next = data.filter((r) => r.listing_date && r.listing_date >= AS_OF).sort((a, b) => a.listing_date.localeCompare(b.listing_date))[0];
-    const clears = live.filter((r) => r._s.passed >= 4);
-
+    const strong = live.filter((r) => r._s.verdict === 'Strong');
     const lede = document.getElementById('lede');
     const parts = [document.createTextNode(`${live.length} mainboard issues are open now or open this week. `)];
-    if (clears.length) {
-      parts.push(el('b', null, clears.map((r) => r.company).join(', ')), document.createTextNode(` ${clears.length === 1 ? 'clears' : 'clear'} four or more of the five filters. `));
+    if (strong.length) {
+      parts.push(el('b', null, strong.map((r) => r.company).join(', ')), document.createTextNode(` ${strong.length === 1 ? 'rates' : 'rate'} Strong on the ten rules. `));
     } else if (best) {
-      parts.push(document.createTextNode('None clears four of the five filters yet. '), el('b', null, best.company),
-        document.createTextNode(` comes closest at ${best._s.passed} of ${N}`));
+      parts.push(document.createTextNode('None rates Strong yet. '), el('b', null, best.company),
+        document.createTextNode(` leads at ${best._s.pct}% strength`));
       const subFails = best._s.v[4] === false;
       parts.push(document.createTextNode(subFails ? `, but drew only ${best.subscription_x}x subscription. ` : '. '));
     }
     if (soon) {
-      parts.push(el('b', null, soon.company), document.createTextNode(`, listing ${fmtDate(soon.listing_date)}, passes ${soon._s.passed} of ${N}.`));
+      parts.push(el('b', null, soon.company), document.createTextNode(`, listing ${fmtDate(soon.listing_date)}, is at ${soon._s.pct}%.`));
     }
     lede.replaceChildren(...parts);
 
     document.getElementById('s-active').textContent = live.length;
     if (best) {
-      document.getElementById('s-best').textContent = `${best._s.passed}/${N}`;
+      document.getElementById('s-best').textContent = `${best._s.pct}%`;
       document.getElementById('s-best-sub').textContent = best.company;
     }
     if (subbed) {
@@ -232,6 +230,7 @@
       li.append(icon(cls(v)), el('span', null, c.label), el('span', 'check-val', c.show(r)));
       checks.append(li);
     });
+    checks.prepend(el('li', 'checks-head', `${r._s.passed} of ${N} rules · ${r._s.pct}% · ${r._s.verdict}`));
     const facts = [r.price_band && r.price_band !== 'Not set' ? `Price band ${r.price_band}` : null,
       r.issue_cr != null ? `Issue ₹${fmtNum(r.issue_cr)} cr` : null,
       r.pe != null ? `P/E ${r.pe.toFixed(1)}×` : null].filter(Boolean).join(' · ');
@@ -251,16 +250,16 @@
 
     const forBox = el('div');
     forBox.append(el('h3', null, 'The case for'), el('p', null, r.thesis));
-    const kl = el('ul', 'checks kchecks');
-    KCHECKS.forEach((c, i) => {
-      const v = r._k.v[i];
+    const notes = el('ul', 'checks kchecks');
+    CHECKS.filter((c) => c.note).forEach((c) => {
+      const v = c.test(r);
       const li = el('li', cls(v));
       const txt = el('div');
-      txt.append(el('span', 'k-label', c.label), el('span', 'k-val', c.show(r)));
+      txt.append(el('span', 'k-label', c.label), el('span', 'k-val', c.note(r)));
       li.append(icon(cls(v)), txt);
-      kl.append(li);
+      notes.append(li);
     });
-    forBox.append(el('h3', 'sub-h', `Kushal’s method · ${r._k.passed} of ${KN} · ${r._k.verdict}`), kl);
+    forBox.append(el('h3', 'sub-h', 'Money and governance'), notes);
     const against = el('div');
     against.append(el('h3', null, 'The case against'), el('p', null, r.risk));
     const u = safeUrl(r.source_url);
@@ -292,7 +291,7 @@
       const co = el('div', 'co');
       const names = el('div');
       names.append(el('div', 'co-name', r.company), el('div', 'co-sector', r.sector));
-      co.append(icon('chev', 'chev'), names, gauge(r, 'sm'));
+      co.append(icon('chev', 'chev'), names);
       c1.append(co);
 
       const c2 = el('td');
@@ -311,14 +310,18 @@
       tr.append(c1, c2, cb, c3);
 
       CHECKS.forEach((c, i) => {
+        if (!TABLE_KEYS.includes(c.k)) return;
         const v = r._s.v[i];
-        const hide = c.k === 'sub' || c.k === 'fresh' ? '' : ' hide-sm';
+        const hide = c.k === 'sub' || c.k === 'fresh' ? '' : c.k === 'gmp' ? ' hide-md' : ' hide-sm';
         tr.append(el('td', `num metric v-${cls(v)}${hide}`, c.show(r)));
       });
-      tr.append(el('td', 'num hide-lg' + (r.gmp_pct == null ? ' dim' : ''), r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%`));
-      const kc = el('td', 'kushal k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'));
-      kc.append(el('div', 'k-verdict', r._k.verdict), el('div', 'k-score', `${r._k.passed}/${KN} · ${r._k.failed} fail`));
-      tr.append(kc);
+      const sc = el('td', 'strength ' + vcls(r));
+      const sw = el('div', 'strength-cell');
+      const st2 = el('div');
+      st2.append(el('div', 'vd', r._s.verdict), el('div', 'k-score', `${r._s.passed}/${N} · ${r._s.failed} fail`));
+      sw.append(gauge(r, 'sm'), st2);
+      sc.append(sw);
+      tr.append(sc);
       tr.append(el('td', 'read hide-lg', r.view));
 
       const toggle = () => {
@@ -334,7 +337,7 @@
       const dt = el('tr', 'detail');
       dt.hidden = !isOpen;
       const td = el('td');
-      td.colSpan = 4 + N + 3;
+      td.colSpan = 4 + TABLE_KEYS.length + 2;
       td.append(detailGrid(r, plan));
       dt.append(td);
       tbody.append(dt);
@@ -425,7 +428,7 @@
         while (s.length > 4 && name.getComputedTextLength() > labelW) { s = s.slice(0, -1); name.textContent = s.trimEnd() + '…'; }
       }
       const a = toDay(r.open_date || r.close_date), b = toDay(r.close_date || r.open_date);
-      const lead = r._s.passed >= 3;
+      const lead = r._s.pct >= 50;
       const bx = x(a - 0.4), bw = Math.max(6, x(b + 0.4) - x(a - 0.4));
       if (r.listing_date) {
         const lx = x(toDay(r.listing_date));
@@ -445,7 +448,7 @@
           r.open_date ? `Opens ${fmtDate(r.open_date)}` : 'Open date not confirmed',
           r.close_date ? `Closes ${fmtDate(r.close_date)}${r.close_date >= AS_OF ? ' · bid day' : ''}` : 'Close date not confirmed',
           r.listing_date ? `Lists ${fmtDate(r.listing_date)}` : 'Listing date not set',
-          `${r._s.passed} of ${N} filters passed`
+          `Strength ${r._s.pct}% · ${r._s.verdict}`
         ].forEach((l) => tip.append(el('div', null, l)));
         const rect = box.getBoundingClientRect();
         const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
@@ -461,38 +464,33 @@
   }
 
 
-  // ---- Semicircle health gauge: outer ring = your 5 filters, inner ring = Kushal's 6 checks ----
-  const health = (r) => Math.round((r._s.passed + r._k.passed) / (N + KN) * 100);
+  // ---- Semicircle strength gauge: one segment per rule ----
   function gauge(r, size) {
     const sm = size === 'sm';
-    const cx = 60, cy = 60, gapDeg = 4;
-    const pt = (R, deg) => { const a = deg * Math.PI / 180; return [cx + R * Math.cos(a), cy - R * Math.sin(a)]; };
+    const cx = 60, cy = 60, gapDeg = 3, R = 48;
+    const pt = (deg) => { const a = deg * Math.PI / 180; return [cx + R * Math.cos(a), cy - R * Math.sin(a)]; };
     const svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('viewBox', '0 0 120 68');
     svg.setAttribute('class', 'gauge' + (sm ? ' gauge-sm' : ''));
-    const h = health(r);
+    const h = r._s.pct;
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', `Health ${h}%: ${r._s.passed} of ${N} filters, ${r._k.passed} of ${KN} Kushal checks`);
-    const ring = (vals, R, w, kind) => {
-      const n = vals.length, span = (180 - gapDeg * (n - 1)) / n;
-      vals.forEach((v, i) => {
-        const a0 = 180 - i * (span + gapDeg), a1 = a0 - span;
-        const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1);
-        const p = document.createElementNS(SVGNS, 'path');
-        p.setAttribute('d', `M${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`);
-        p.setAttribute('class', `g-seg g-${kind} g-${cls(v)}`);
-        p.setAttribute('stroke-width', w);
-        p.setAttribute('pathLength', '1');
-        p.style.setProperty('--d', (i * 70 + (kind === 'k' ? 120 : 0)) + 'ms');
-        svg.append(p);
-      });
-    };
-    ring(r._s.v, 52, 9, 's');
-    ring(r._k.v, 38, 7, 'k');
+    svg.setAttribute('aria-label', `Strength ${h}%: ${r._s.passed} of ${N} rules passed, ${r._s.failed} failed`);
+    const vals = r._s.v, n = vals.length, span = (180 - gapDeg * (n - 1)) / n;
+    vals.forEach((v, i) => {
+      const a0 = 180 - i * (span + gapDeg), a1 = a0 - span;
+      const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+      const p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', `M${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`);
+      p.setAttribute('class', `g-seg g-s g-${cls(v)}`);
+      p.setAttribute('stroke-width', sm ? 14 : 12);
+      p.setAttribute('pathLength', '1');
+      p.style.setProperty('--d', (i * 50) + 'ms');
+      svg.append(p);
+    });
     const t = document.createElementNS(SVGNS, 'text');
-    t.setAttribute('x', cx); t.setAttribute('y', sm ? 62 : 56);
+    t.setAttribute('x', cx); t.setAttribute('y', sm ? 62 : 54);
     t.setAttribute('text-anchor', 'middle');
-    t.setAttribute('class', 'g-num' + (h >= 55 ? ' is-good' : h < 25 ? ' is-low' : ''));
+    t.setAttribute('class', 'g-num' + (h >= 60 ? ' is-good' : h < 30 ? ' is-low' : ''));
     t.textContent = sm ? h : `${h}%`;
     svg.append(t);
     if (!sm) {
@@ -500,7 +498,7 @@
       l.setAttribute('x', cx); l.setAttribute('y', 67);
       l.setAttribute('text-anchor', 'middle');
       l.setAttribute('class', 'g-label');
-      l.textContent = 'health';
+      l.textContent = 'strength';
       svg.append(l);
     }
     requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add('is-in')));
@@ -536,22 +534,22 @@
       const body = el('div', 'card-body');
       const scores = el('div', 'card-scores');
       const s1 = el('div', 'card-score');
-      s1.append(el('span', 'card-score-label', 'Your filters'), miniStrip(r._s.v, `${r._s.passed} of ${N} filters passed`), el('span', 'card-score-num', `${r._s.passed}/${N}`));
-      const s2 = el('div', 'card-score k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'));
-      s2.append(el('span', 'card-score-label', 'Kushal'), miniStrip(r._k.v, `${r._k.passed} of ${KN} Kushal checks passed`), el('span', 'card-score-num', `${r._k.passed}/${KN}`), el('span', 'k-verdict', r._k.verdict));
+      s1.append(el('span', 'card-score-label', 'Rules'), miniStrip(r._s.v, `${r._s.passed} of ${N} rules passed`), el('span', 'card-score-num', `${r._s.passed}/${N}`));
+      const s2 = el('div', 'card-verdict ' + vcls(r));
+      s2.append(el('span', 'vd', r._s.verdict), el('span', 'card-score-sub', r._s.failed ? `${r._s.failed} failed · ${r._s.unknown} no data` : `${r._s.unknown} no data`));
       scores.append(s1, s2);
 
       const metrics = el('dl', 'card-metrics');
       CHECKS.forEach((c, i) => {
+        if (!TABLE_KEYS.includes(c.k)) return;
         const d = el('div', 'v-' + cls(r._s.v[i]));
-        d.append(el('dt', null, { fresh: 'Fresh', de: 'D/E', roe: 'ROE', pat: 'PAT', sub: 'Subs' }[c.k]), el('dd', 'mono', c.show(r)));
+        d.append(el('dt', null, c.short), el('dd', 'mono', c.show(r)));
         metrics.append(d);
       });
 
       body.append(gauge(r), scores);
       const read = el('p', 'card-read');
-      const kv = el('span', 'k-verdict-m k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'), `Kushal: ${r._k.verdict}`);
-      read.append(kv, document.createTextNode(r.view));
+      read.append(document.createTextNode(r.view));
       card.append(head, body, metrics, read);
       if (isOpen) {
         const d = detailGrid(r, plan);
@@ -613,7 +611,7 @@
         const b = el('button', 'cd-co');
         b.type = 'button';
         const plan = bidPlan(r);
-        b.append(miniStrip(r._s.v, `${r._s.passed} of ${N} filters`), el('span', null, r.company));
+        b.append(miniStrip(r._s.v, `${r._s.passed} of ${N} rules`), el('span', null, r.company));
         if (plan.k === 'skip') b.classList.add('is-skip');
         b.title = plan.long;
         b.addEventListener('click', () => focusRow(r.company));
@@ -624,83 +622,9 @@
     });
   }
 
-  // ---- Where the two methods agree ----
-  function renderAgree() {
-    const box = document.getElementById('agree');
-    if (!box || !data.length) return;
-    const rows = data.filter((r) => r.status !== 'Pipeline 2027');
-    box.replaceChildren();
-    const W = Math.max(260, box.clientWidth), H = 280;
-    const pad = { l: 32, r: 12, t: 12, b: 32 };
-    const svg = document.createElementNS(SVGNS, 'svg');
-    svg.setAttribute('width', W); svg.setAttribute('height', H);
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Each issue placed by your filters passed and Kushal checks passed');
-    box.append(svg);
-    const mk = (tag, attrs, parent = svg) => {
-      const n = document.createElementNS(SVGNS, tag);
-      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
-      parent.append(n);
-      return n;
-    };
-    const cw = (W - pad.l - pad.r) / (N + 1), ch = (H - pad.t - pad.b) / (KN + 1);
-    const cx = (i) => pad.l + (i + 0.5) * cw, cy = (j) => H - pad.b - (j + 0.5) * ch;
-    mk('rect', { class: 'ag-zone', x: cx(3) - 10, y: cy(KN) - 10, width: cx(N) - cx(3) + 20, height: cy(3) - cy(KN) + 20, rx: 6 });
-    const zl = mk('text', { class: 'ag-zone-label', x: cx(N) + 6, y: cy(KN) - 14, 'text-anchor': 'end' });
-    zl.textContent = 'Both agree';
-    for (let i = 0; i <= N; i++) {
-      mk('line', { class: 'tl-grid', x1: cx(i), x2: cx(i), y1: pad.t, y2: H - pad.b });
-      const t = mk('text', { x: cx(i), y: H - pad.b + 16, 'text-anchor': 'middle' }); t.textContent = i;
-    }
-    for (let j = 0; j <= KN; j++) {
-      mk('line', { class: 'tl-grid', x1: pad.l, x2: W - pad.r, y1: cy(j), y2: cy(j) });
-      const t = mk('text', { x: pad.l - 10, y: cy(j), dy: '0.35em', 'text-anchor': 'end' }); t.textContent = j;
-    }
-    const xl = mk('text', { class: 'ag-axis', x: W - pad.r, y: H - 4, 'text-anchor': 'end' }); xl.textContent = 'Your filters passed →';
-    const yl = mk('text', { class: 'ag-axis', x: 0, y: pad.t + 4 }); yl.textContent = '↑ Kushal';
-    const tip = el('div', 'tip');
-    box.append(tip);
-    const cells = new Map();
-    rows.forEach((r) => { const k = `${r._s.passed}-${r._k.passed}`; if (!cells.has(k)) cells.set(k, []); cells.get(k).push(r); });
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let n = 0;
-    cells.forEach((list, k) => {
-      const [i, j] = k.split('-').map(Number);
-      list.forEach((r, idx) => {
-        const per = Math.max(1, Math.min(3, Math.floor((cw - 6) / 10)));
-        const rowI = Math.floor(idx / per), colI = idx % per;
-        const inRow = Math.min(per, list.length - rowI * per);
-        const x = cx(i) + (colI - (inRow - 1) / 2) * 10, y = cy(j) - rowI * 10;
-        const good = r._s.passed >= 3 && r._k.passed >= 3;
-        const g = mk('g', { class: 'ag-dot' + (good ? ' is-good' : '') + (r._k.verdict === 'Avoid' ? ' is-avoid' : ''), tabindex: 0, role: 'button', 'aria-label': `${r.company}: ${r._s.passed} of ${N} filters, Kushal ${r._k.passed} of ${KN}, ${r._k.verdict}` });
-        g.style.setProperty('--x', x + 'px'); g.style.setProperty('--y', y + 'px');
-        if (!reduce) g.style.transitionDelay = (n++ * 30) + 'ms';
-        mk('circle', { r: 4, cx: 0, cy: 0 }, g);
-        mk('circle', { class: 'ag-hit', r: 10, cx: 0, cy: 0 }, g);
-        const show = () => {
-          tip.replaceChildren(el('b', null, r.company), el('div', null, `Your filters ${r._s.passed}/${N} · Kushal ${r._k.passed}/${KN}`), el('div', null, r._k.verdict));
-          tip.classList.add('is-on');
-          tip.style.left = Math.max(0, Math.min(x + 12, W - tip.offsetWidth)) + 'px';
-          tip.style.top = (y + 12) + 'px';
-        };
-        g.addEventListener('pointerenter', show);
-        g.addEventListener('focus', show);
-        g.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
-        g.addEventListener('blur', () => tip.classList.remove('is-on'));
-        g.addEventListener('click', () => focusRow(r.company));
-        g.addEventListener('keydown', (e) => { if (e.key === 'Enter') focusRow(r.company); });
-      });
-    });
-    requestAnimationFrame(() => svg.classList.add('is-in'));
-  }
-
   // ---- Track record rail ----
   let hist = [], histBasis = 'close', histSplit = 'sub', histOpen = null;
-  const hScore = (h) => {
-    const v = [h.fresh_pct == null ? null : h.fresh_pct > 50, h.de == null ? null : h.de < 0.4,
-      h.roe == null ? null : h.roe >= 20, h.pat_margin == null ? null : h.pat_margin >= 11, h.sub_x >= 60];
-    return { v, passed: v.filter((x) => x === true).length, failed: v.filter((x) => x === false).length };
-  };
+  const hScore = (h) => score({ ...h, subscription_x: h.sub_x });
   const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
   const signed = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
   fetch('history.json').then((r) => r.json()).then((rows) => {
@@ -717,7 +641,7 @@
     const inGroup = histSplit === 'sub' ? (h) => h.sub_x >= 60 : (h) => h._h.passed >= 3;
     const A = hist.filter(inGroup), B = hist.filter((h) => !inGroup(h));
     const groups = [
-      { label: histSplit === 'sub' ? 'Subscribed 60x+' : '3+ filters passed', rows: A, lead: true },
+      { label: histSplit === 'sub' ? 'Subscribed 60x+' : '3+ rules passed', rows: A, lead: true },
       { label: histSplit === 'sub' ? 'Under 60x' : 'Fewer than 3', rows: B, lead: false }
     ];
     const maxAbs = Math.max(10, ...hist.map((h) => Math.abs(g(h))));
@@ -752,7 +676,7 @@
       const fill = el('i', v < 0 ? 'neg' : '');
       fill.style.setProperty('--w', Math.max(1.5, Math.abs(v) / maxAbs * 50) + '%');
       bar.append(fill);
-      mid.append(miniStrip(h._h.v, `${h._h.passed} of ${N} filters passed`), bar, el('span', 'hr-val mono' + (v < 0 ? ' is-neg' : ''), signed(v)));
+      mid.append(miniStrip(h._h.v, `${h._h.passed} of ${N} rules passed`), bar, el('span', 'hr-val mono' + (v < 0 ? ' is-neg' : ''), signed(v)));
       b.append(top, mid);
       b.addEventListener('click', () => { histOpen = histOpen === h.company ? null : h.company; renderRail(); });
       li.append(b);
