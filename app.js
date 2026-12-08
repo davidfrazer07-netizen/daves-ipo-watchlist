@@ -159,7 +159,7 @@
   let filter = 'active';
   let openRow = null;
 
-  fetch('ipos.json')
+  fetch('ipos.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((rows) => {
       data = rows.map((r) => ({ ...r, _s: score(r) }));
@@ -652,7 +652,7 @@
   const hScore = (h) => score({ ...h, subscription_x: h.sub_x });
   const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
   const signed = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
-  fetch('history.json').then((r) => r.json()).then((rows) => {
+  fetch('history.json', { cache: 'no-cache' }).then((r) => r.json()).then((rows) => {
     hist = rows.map((h) => ({ ...h, _h: hScore(h) }));
     document.querySelectorAll('#rail-basis button').forEach((b) => b.addEventListener('click', () => { histBasis = b.dataset.b; renderRail(); }));
     document.querySelectorAll('#rail-split button').forEach((b) => b.addEventListener('click', () => { histSplit = b.dataset.s; renderRail(); }));
