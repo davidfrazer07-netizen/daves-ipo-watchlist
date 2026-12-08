@@ -1,0 +1,18 @@
+[
+ {"company":"Matangi Rubber","listed":"2026-12-08","sub_x":218.3,"qib_x":166.2,"fresh_pct":79.2,"de":null,"roe":17,"pat_margin":17.4,"gain_open":0.0,"gain_close":5.0},
+ {"company":"Foodlink F&B Holdings","listed":"2026-12-03","sub_x":3.1,"qib_x":1.8,"fresh_pct":53.2,"de":null,"roe":12.7,"pat_margin":7.2,"gain_open":0.5,"gain_close":0.4},
+ {"company":"Mahanadi Coalfields","listed":"2026-11-27","sub_x":1.5,"qib_x":5.0,"fresh_pct":0,"de":null,"roe":50.2,"pat_margin":31.5,"gain_open":-1.5,"gain_close":-2.6},
+ {"company":"Crystal Crop Protection","listed":"2026-11-26","sub_x":17.1,"qib_x":15.5,"fresh_pct":77.9,"de":null,"roe":9.7,"pat_margin":3.7,"gain_open":2.2,"gain_close":2.2},
+ {"company":"Bombay Coated & Special Steels","listed":"2026-11-05","sub_x":60.8,"qib_x":35.5,"fresh_pct":100,"de":null,"roe":25.1,"pat_margin":2.4,"gain_open":11.0,"gain_close":15.6},
+ {"company":"M K Sons Fine Jewels","listed":"2026-11-04","sub_x":5.1,"qib_x":1.8,"fresh_pct":null,"de":null,"roe":null,"pat_margin":null,"gain_open":5.6,"gain_close":0.1},
+ {"company":"BLS Polymers","listed":"2026-11-03","sub_x":241.2,"qib_x":200.3,"fresh_pct":100,"de":0.56,"roe":33.2,"pat_margin":7.7,"gain_open":65.3,"gain_close":79.2},
+ {"company":"SFC Environmental","listed":"2026-11-03","sub_x":9.5,"qib_x":18.8,"fresh_pct":22.5,"de":null,"roe":19.5,"pat_margin":19.9,"gain_open":7.6,"gain_close":29.1},
+ {"company":"EAAA India Alternatives","listed":"2026-11-02","sub_x":5.3,"qib_x":13.1,"fresh_pct":0,"de":null,"roe":42.3,"pat_margin":41.4,"gain_open":0.6,"gain_close":3.8},
+ {"company":"Jio Platforms","listed":"2026-10-28","sub_x":22.2,"qib_x":70.5,"fresh_pct":100,"de":null,"roe":null,"pat_margin":null,"gain_open":21.4,"gain_close":26.6},
+ {"company":"Paras Healthcare","listed":"2026-10-28","sub_x":2.2,"qib_x":3.1,"fresh_pct":null,"de":null,"roe":null,"pat_margin":null,"gain_open":3.9,"gain_close":6.2},
+ {"company":"Zetwerk","listed":"2026-10-23","sub_x":3.1,"qib_x":4.7,"fresh_pct":null,"de":null,"roe":null,"pat_margin":null,"gain_open":5.5,"gain_close":-8.4},
+ {"company":"Bonfiglioli Transmissions","listed":"2026-10-23","sub_x":46.1,"qib_x":120.8,"fresh_pct":0,"de":null,"roe":24,"pat_margin":11.8,"gain_open":0.0,"gain_close":-2.0},
+ {"company":"Tonbo Imaging","listed":"2026-10-23","sub_x":135.9,"qib_x":293.6,"fresh_pct":null,"de":null,"roe":null,"pat_margin":null,"gain_open":65.7,"gain_close":62.0},
+ {"company":"Sahajanand Medical Tech","listed":"2026-10-23","sub_x":14.2,"qib_x":34.7,"fresh_pct":null,"de":null,"roe":null,"pat_margin":null,"gain_open":7.9,"gain_close":9.8},
+ {"company":"Fusion CX","listed":"2026-10-22","sub_x":4.5,"qib_x":4.0,"fresh_pct":null,"de":null,"roe":null,"pat_margin":null,"gain_open":5.5,"gain_close":0.2}
+]

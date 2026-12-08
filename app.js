@@ -135,7 +135,7 @@
   const rank = (a, b) => b._s.passed - a._s.passed || a._s.failed - b._s.failed || a.company.localeCompare(b.company);
 
   let data = [];
-  let filter = 'all';
+  let filter = 'active';
   let openRow = null;
 
   fetch('ipos.json')
@@ -143,12 +143,15 @@
     .then((rows) => {
       data = rows.map((r) => ({ ...r, _s: score(r), _k: kscore(r) }));
       renderHead();
-      renderShort();
+      renderCountdown();
+      renderAgree();
       renderCounts();
       renderRows();
       renderSources();
       renderTimeline();
       new ResizeObserver(() => renderTimeline()).observe(document.getElementById('timeline'));
+      new ResizeObserver(() => renderAgree()).observe(document.getElementById('agree'));
+      setInterval(renderCountdown, 30000);
     })
     .catch(() => {
       document.getElementById('lede').textContent = 'The IPO list could not be loaded. Refresh to try again.';
@@ -192,22 +195,6 @@
     }
   }
 
-  function renderShort() {
-    const ol = document.getElementById('short');
-    ol.replaceChildren();
-    data.filter(isLive).sort(rank).slice(0, 6).forEach((r, i) => {
-      const li = el('li');
-      const b = el('button');
-      b.type = 'button';
-      const sc = el('span', 'short-score');
-      sc.append(strip(r), el('span', null, `${r._s.passed}/${N}`));
-      b.append(el('span', 'short-rank', String(i + 1).padStart(2, '0')), el('span', 'short-name', r.company), sc, el('span', 'short-view', r.view));
-      b.addEventListener('click', () => focusRow(r.company));
-      li.append(b);
-      ol.append(li);
-    });
-  }
-
   function renderCounts() {
     document.querySelectorAll('[data-c]').forEach((s) => {
       s.textContent = data.filter(FILTERS[s.dataset.c]).length;
@@ -228,16 +215,72 @@
     if (r && !FILTERS[filter](r)) setFilter('all');
     openRow = company;
     renderRows();
-    const tr = document.querySelector(`tr.row[data-key="${CSS.escape(company)}"]`);
+    const tr = document.querySelector(`tr.row[data-key="${CSS.escape(company)}"], .card[data-key="${CSS.escape(company)}"]`);
     if (tr) {
       tr.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
       tr.focus({ preventScroll: true });
     }
   }
 
+  function detailGrid(r, plan) {
+    const grid = el('div', 'detail-grid');
+
+    const checks = el('ul', 'checks');
+    CHECKS.forEach((c, i) => {
+      const v = r._s.v[i];
+      const li = el('li', cls(v));
+      li.append(icon(cls(v)), el('span', null, c.label), el('span', 'check-val', c.show(r)));
+      checks.append(li);
+    });
+    const facts = [r.price_band && r.price_band !== 'Not set' ? `Price band ${r.price_band}` : null,
+      r.issue_cr != null ? `Issue ₹${fmtNum(r.issue_cr)} cr` : null,
+      r.pe != null ? `P/E ${r.pe.toFixed(1)}×` : null].filter(Boolean).join(' · ');
+    const checksBox = el('div');
+    checksBox.append(checks);
+    if (facts) checksBox.append(el('p', 'facts', facts));
+    const planBox = el('div', 'plan');
+    planBox.append(el('h3', null, 'When to bid'), el('p', null, plan.long));
+    if (Array.isArray(r.sub_trend) && r.sub_trend.length) {
+      planBox.append(el('p', 'facts', 'Subscription so far: ' + r.sub_trend.map((t) => `${fmtDate(t.d)} ${t.x}x`).join(' → ')));
+    }
+    if (plan.k !== 'closed' && plan.k !== 'none' && plan.k !== 'skip') {
+      planBox.append(el('h3', 'sub-h', 'How to apply'), el('p', null, APPLY));
+    }
+    if (plan.k !== 'none' && plan.k !== 'skip') planBox.append(el('h3', 'sub-h', 'After allotment'), el('p', null, SELL));
+    checksBox.append(planBox);
+
+    const forBox = el('div');
+    forBox.append(el('h3', null, 'The case for'), el('p', null, r.thesis));
+    const kl = el('ul', 'checks kchecks');
+    KCHECKS.forEach((c, i) => {
+      const v = r._k.v[i];
+      const li = el('li', cls(v));
+      const txt = el('div');
+      txt.append(el('span', 'k-label', c.label), el('span', 'k-val', c.show(r)));
+      li.append(icon(cls(v)), txt);
+      kl.append(li);
+    });
+    forBox.append(el('h3', 'sub-h', `Kushal’s method · ${r._k.passed} of ${KN} · ${r._k.verdict}`), kl);
+    const against = el('div');
+    against.append(el('h3', null, 'The case against'), el('p', null, r.risk));
+    const u = safeUrl(r.source_url);
+    if (u) {
+      const a = el('a', 'src', 'Main source');
+      a.href = u; a.target = '_blank'; a.rel = 'noopener';
+      a.append(icon('ext'));
+      against.append(a);
+    }
+    grid.append(checksBox, forBox, against);
+    return grid;
+  }
+
   function renderRows() {
     const tbody = document.getElementById('rows');
     tbody.replaceChildren();
+    const useCards = filter === 'active';
+    document.getElementById('table-wrap').hidden = useCards;
+    document.getElementById('cards').hidden = !useCards;
+    if (useCards) { renderCards(); return; }
     data.filter(FILTERS[filter]).forEach((r) => {
       const isOpen = openRow === r.company;
       const tr = el('tr', 'row' + (isOpen ? ' is-open' : ''));
@@ -264,7 +307,7 @@
 
       const span = [fmtDate(r.open_date), fmtDate(r.close_date)];
       const bid = span[0] && span[1] ? `${span[0]} – ${span[1]}` : span[0] ? `From ${span[0]}` : span[1] ? `Until ${span[1]}` : '—';
-      const c3 = el('td', 'mono hide-md' + (bid === '—' ? ' dim' : ''), bid);
+      const c3 = el('td', 'mono hide-lg' + (bid === '—' ? ' dim' : ''), bid);
       tr.append(c1, c2, cb, c3);
 
       CHECKS.forEach((c, i) => {
@@ -272,11 +315,11 @@
         const hide = c.k === 'sub' || c.k === 'fresh' ? '' : ' hide-sm';
         tr.append(el('td', `num metric v-${cls(v)}${hide}`, c.show(r)));
       });
-      tr.append(el('td', 'num hide-md' + (r.gmp_pct == null ? ' dim' : ''), r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%`));
+      tr.append(el('td', 'num hide-lg' + (r.gmp_pct == null ? ' dim' : ''), r.gmp_pct == null ? '—' : `+${r.gmp_pct.toFixed(1)}%`));
       const kc = el('td', 'kushal k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'));
       kc.append(el('div', 'k-verdict', r._k.verdict), el('div', 'k-score', `${r._k.passed}/${KN} · ${r._k.failed} fail`));
       tr.append(kc);
-      tr.append(el('td', 'read hide-md', r.view));
+      tr.append(el('td', 'read hide-lg', r.view));
 
       const toggle = () => {
         openRow = openRow === r.company ? null : r.company;
@@ -292,55 +335,7 @@
       dt.hidden = !isOpen;
       const td = el('td');
       td.colSpan = 4 + N + 3;
-      const grid = el('div', 'detail-grid');
-
-      const checks = el('ul', 'checks');
-      CHECKS.forEach((c, i) => {
-        const v = r._s.v[i];
-        const li = el('li', cls(v));
-        li.append(icon(cls(v)), el('span', null, c.label), el('span', 'check-val', c.show(r)));
-        checks.append(li);
-      });
-      const facts = [r.price_band && r.price_band !== 'Not set' ? `Price band ${r.price_band}` : null,
-        r.issue_cr != null ? `Issue ₹${fmtNum(r.issue_cr)} cr` : null,
-        r.pe != null ? `P/E ${r.pe.toFixed(1)}×` : null].filter(Boolean).join(' · ');
-      const checksBox = el('div');
-      checksBox.append(checks);
-      if (facts) checksBox.append(el('p', 'facts', facts));
-      const planBox = el('div', 'plan');
-      planBox.append(el('h3', null, 'When to bid'), el('p', null, plan.long));
-      if (Array.isArray(r.sub_trend) && r.sub_trend.length) {
-        planBox.append(el('p', 'facts', 'Subscription so far: ' + r.sub_trend.map((t) => `${fmtDate(t.d)} ${t.x}x`).join(' → ')));
-      }
-      if (plan.k !== 'closed' && plan.k !== 'none' && plan.k !== 'skip') {
-        planBox.append(el('h3', 'sub-h', 'How to apply'), el('p', null, APPLY));
-      }
-      if (plan.k !== 'none' && plan.k !== 'skip') planBox.append(el('h3', 'sub-h', 'After allotment'), el('p', null, SELL));
-      checksBox.append(planBox);
-
-      const forBox = el('div');
-      forBox.append(el('h3', null, 'The case for'), el('p', null, r.thesis));
-      const kl = el('ul', 'checks kchecks');
-      KCHECKS.forEach((c, i) => {
-        const v = r._k.v[i];
-        const li = el('li', cls(v));
-        const txt = el('div');
-        txt.append(el('span', 'k-label', c.label), el('span', 'k-val', c.show(r)));
-        li.append(icon(cls(v)), txt);
-        kl.append(li);
-      });
-      forBox.append(el('h3', 'sub-h', `Kushal’s method · ${r._k.passed} of ${KN} · ${r._k.verdict}`), kl);
-      const against = el('div');
-      against.append(el('h3', null, 'The case against'), el('p', null, r.risk));
-      const u = safeUrl(r.source_url);
-      if (u) {
-        const a = el('a', 'src', 'Main source');
-        a.href = u; a.target = '_blank'; a.rel = 'noopener';
-        a.append(icon('ext'));
-        against.append(a);
-      }
-      grid.append(checksBox, forBox, against);
-      td.append(grid);
+      td.append(detailGrid(r, plan));
       dt.append(td);
       tbody.append(dt);
     });
@@ -463,5 +458,268 @@
       hit.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
       hit.addEventListener('click', () => focusRow(r.company));
     });
+  }
+
+  // ---- Cards for this week's issues ----
+  const miniStrip = (vals, label) => {
+    const s = el('span', 'strip');
+    s.setAttribute('role', 'img');
+    s.setAttribute('aria-label', label);
+    vals.forEach((v) => s.append(el('i', cls(v))));
+    return s;
+  };
+  function renderCards() {
+    const box = document.getElementById('cards');
+    box.replaceChildren();
+    data.filter(FILTERS[filter]).sort((a, b) => (a.close_date || '9').localeCompare(b.close_date || '9') || rank(a, b)).forEach((r) => {
+      const plan = bidPlan(r);
+      const isOpen = openRow === r.company;
+      const card = el('article', 'card' + (isOpen ? ' is-open' : '') + ` bid-${plan.k}`);
+      card.dataset.key = r.company;
+      card.tabIndex = 0;
+      card.setAttribute('aria-expanded', String(isOpen));
+
+      const head = el('div', 'card-head');
+      const names = el('div');
+      names.append(el('div', 'co-name', r.company), el('div', 'co-sector', r.sector));
+      const when = el('div', 'card-bid');
+      when.append(el('div', 'bid-when', plan.when), el('div', 'bid-note', plan.note));
+      head.append(names, when);
+
+      const scores = el('div', 'card-scores');
+      const s1 = el('div', 'card-score');
+      s1.append(el('span', 'card-score-label', 'Your filters'), miniStrip(r._s.v, `${r._s.passed} of ${N} filters passed`), el('span', 'card-score-num', `${r._s.passed}/${N}`));
+      const s2 = el('div', 'card-score k-' + r._k.verdict.toLowerCase().replace(/\s+/g, '-'));
+      s2.append(el('span', 'card-score-label', 'Kushal'), miniStrip(r._k.v, `${r._k.passed} of ${KN} Kushal checks passed`), el('span', 'card-score-num', `${r._k.passed}/${KN}`), el('span', 'k-verdict', r._k.verdict));
+      scores.append(s1, s2);
+
+      const metrics = el('dl', 'card-metrics');
+      CHECKS.forEach((c, i) => {
+        const d = el('div', 'v-' + cls(r._s.v[i]));
+        d.append(el('dt', null, c.label.replace('Mostly fresh issue', 'Fresh issue').replace(' subscribed', '')), el('dd', 'mono', c.show(r)));
+        metrics.append(d);
+      });
+
+      card.append(head, scores, metrics, el('p', 'card-read', r.view));
+      if (isOpen) {
+        const d = detailGrid(r, plan);
+        d.classList.add('card-detail');
+        card.append(d);
+      }
+      const toggle = (e) => {
+        if (e && e.target.closest('a')) return;
+        openRow = openRow === r.company ? null : r.company;
+        renderCards();
+        const c = document.querySelector(`.card[data-key="${CSS.escape(r.company)}"]`);
+        if (c) c.focus({ preventScroll: true });
+      };
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', (e) => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
+      box.append(card);
+    });
+  }
+
+  // ---- Bid-day countdown (uses the real clock, India time) ----
+  const istNow = () => {
+    const n = new Date(Date.now() + 5.5 * 3600e3);
+    return { date: n.toISOString().slice(0, 10), mins: n.getUTCHours() * 60 + n.getUTCMinutes() };
+  };
+  function renderCountdown() {
+    const box = document.getElementById('countdown');
+    if (!box || !data.length) return;
+    const now = istNow();
+    const days = new Map();
+    data.filter((r) => r.close_date && r.close_date >= now.date && r.close_date >= AS_OF).forEach((r) => {
+      if (!days.has(r.close_date)) days.set(r.close_date, []);
+      days.get(r.close_date).push(r);
+    });
+    const list = [...days.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(0, 4);
+    box.replaceChildren();
+    if (!list.length) { box.append(el('p', 'cd-empty', 'No bid days left in this snapshot. Refresh the data for next week.')); return; }
+    list.forEach(([d, rows]) => {
+      const item = el('div', 'cd-item');
+      const diff = toDay(d) - toDay(now.date);
+      let big, small, live = false;
+      if (diff === 0) {
+        const left = 16 * 60 - now.mins; // 4 pm cutoff we recommend
+        if (left > 0) {
+          live = true;
+          big = `${Math.floor(left / 60)}h ${String(left % 60).padStart(2, '0')}m`;
+          small = now.mins >= 15 * 60 ? 'to the 4 pm cutoff. Check subscription now' : 'to the 4 pm cutoff. Check at 3 pm';
+        } else { big = 'Closed'; small = 'Past the 4 pm cutoff'; }
+      } else {
+        big = diff === 1 ? 'Tomorrow' : `In ${diff} days`;
+        small = fmtDay(d);
+      }
+      item.classList.toggle('is-live', live);
+      const top = el('div', 'cd-top');
+      top.append(el('span', 'cd-big', big));
+      if (live) top.prepend(el('i', 'cd-dot'));
+      item.append(top, el('div', 'cd-small', small));
+      const names = el('div', 'cd-names');
+      rows.sort(rank).forEach((r) => {
+        const b = el('button', 'cd-co');
+        b.type = 'button';
+        const plan = bidPlan(r);
+        b.append(miniStrip(r._s.v, `${r._s.passed} of ${N} filters`), el('span', null, r.company));
+        if (plan.k === 'skip') b.classList.add('is-skip');
+        b.title = plan.long;
+        b.addEventListener('click', () => focusRow(r.company));
+        names.append(b);
+      });
+      item.append(names);
+      box.append(item);
+    });
+  }
+
+  // ---- Where the two methods agree ----
+  function renderAgree() {
+    const box = document.getElementById('agree');
+    if (!box || !data.length) return;
+    const rows = data.filter((r) => r.status !== 'Pipeline 2027');
+    box.replaceChildren();
+    const W = Math.max(260, box.clientWidth), H = 280;
+    const pad = { l: 32, r: 12, t: 12, b: 32 };
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Each issue placed by your filters passed and Kushal checks passed');
+    box.append(svg);
+    const mk = (tag, attrs, parent = svg) => {
+      const n = document.createElementNS(SVGNS, tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+      parent.append(n);
+      return n;
+    };
+    const cw = (W - pad.l - pad.r) / (N + 1), ch = (H - pad.t - pad.b) / (KN + 1);
+    const cx = (i) => pad.l + (i + 0.5) * cw, cy = (j) => H - pad.b - (j + 0.5) * ch;
+    mk('rect', { class: 'ag-zone', x: pad.l + 3 * cw, y: pad.t, width: (N - 2) * cw, height: (KN - 2) * ch, rx: 6 });
+    const zl = mk('text', { class: 'ag-zone-label', x: W - pad.r - 8, y: pad.t + 16, 'text-anchor': 'end' });
+    zl.textContent = 'Both agree';
+    for (let i = 0; i <= N; i++) {
+      mk('line', { class: 'tl-grid', x1: cx(i), x2: cx(i), y1: pad.t, y2: H - pad.b });
+      const t = mk('text', { x: cx(i), y: H - pad.b + 16, 'text-anchor': 'middle' }); t.textContent = i;
+    }
+    for (let j = 0; j <= KN; j++) {
+      mk('line', { class: 'tl-grid', x1: pad.l, x2: W - pad.r, y1: cy(j), y2: cy(j) });
+      const t = mk('text', { x: pad.l - 10, y: cy(j), dy: '0.35em', 'text-anchor': 'end' }); t.textContent = j;
+    }
+    const xl = mk('text', { class: 'ag-axis', x: W - pad.r, y: H - 4, 'text-anchor': 'end' }); xl.textContent = 'Your filters passed →';
+    const yl = mk('text', { class: 'ag-axis', x: 0, y: pad.t + 4 }); yl.textContent = '↑ Kushal';
+    const tip = el('div', 'tip');
+    box.append(tip);
+    const cells = new Map();
+    rows.forEach((r) => { const k = `${r._s.passed}-${r._k.passed}`; if (!cells.has(k)) cells.set(k, []); cells.get(k).push(r); });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let n = 0;
+    cells.forEach((list, k) => {
+      const [i, j] = k.split('-').map(Number);
+      list.forEach((r, idx) => {
+        const off = (idx - (list.length - 1) / 2) * 12;
+        const x = cx(i) + off, y = cy(j);
+        const good = r._s.passed >= 3 && r._k.passed >= 3;
+        const g = mk('g', { class: 'ag-dot' + (good ? ' is-good' : '') + (r._k.verdict === 'Avoid' ? ' is-avoid' : ''), tabindex: 0, role: 'button', 'aria-label': `${r.company}: ${r._s.passed} of ${N} filters, Kushal ${r._k.passed} of ${KN}, ${r._k.verdict}` });
+        g.style.setProperty('--x', x + 'px'); g.style.setProperty('--y', y + 'px');
+        if (!reduce) g.style.transitionDelay = (n++ * 30) + 'ms';
+        mk('circle', { r: 5, cx: 0, cy: 0 }, g);
+        mk('circle', { class: 'ag-hit', r: 10, cx: 0, cy: 0 }, g);
+        const show = () => {
+          tip.replaceChildren(el('b', null, r.company), el('div', null, `Your filters ${r._s.passed}/${N} · Kushal ${r._k.passed}/${KN}`), el('div', null, r._k.verdict));
+          tip.classList.add('is-on');
+          tip.style.left = Math.max(0, Math.min(x + 12, W - tip.offsetWidth)) + 'px';
+          tip.style.top = (y + 12) + 'px';
+        };
+        g.addEventListener('pointerenter', show);
+        g.addEventListener('focus', show);
+        g.addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+        g.addEventListener('blur', () => tip.classList.remove('is-on'));
+        g.addEventListener('click', () => focusRow(r.company));
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter') focusRow(r.company); });
+      });
+    });
+    requestAnimationFrame(() => svg.classList.add('is-in'));
+  }
+
+  // ---- Track record rail ----
+  let hist = [], histBasis = 'close', histSplit = 'sub', histOpen = null;
+  const hScore = (h) => {
+    const v = [h.fresh_pct == null ? null : h.fresh_pct > 50, h.de == null ? null : h.de < 0.4,
+      h.roe == null ? null : h.roe >= 20, h.pat_margin == null ? null : h.pat_margin >= 11, h.sub_x >= 60];
+    return { v, passed: v.filter((x) => x === true).length, failed: v.filter((x) => x === false).length };
+  };
+  const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+  const signed = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
+  fetch('history.json').then((r) => r.json()).then((rows) => {
+    hist = rows.map((h) => ({ ...h, _h: hScore(h) }));
+    document.querySelectorAll('#rail-basis button').forEach((b) => b.addEventListener('click', () => { histBasis = b.dataset.b; renderRail(); }));
+    document.querySelectorAll('#rail-split button').forEach((b) => b.addEventListener('click', () => { histSplit = b.dataset.s; renderRail(); }));
+    renderRail();
+  }).catch(() => { const l = document.getElementById('rail-list'); if (l) l.textContent = 'History could not be loaded.'; });
+
+  function renderRail() {
+    document.querySelectorAll('#rail-basis button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.b === histBasis)));
+    document.querySelectorAll('#rail-split button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === histSplit)));
+    const g = (h) => histBasis === 'close' ? h.gain_close : h.gain_open;
+    const inGroup = histSplit === 'sub' ? (h) => h.sub_x >= 60 : (h) => h._h.passed >= 3;
+    const A = hist.filter(inGroup), B = hist.filter((h) => !inGroup(h));
+    const groups = [
+      { label: histSplit === 'sub' ? 'Subscribed 60x+' : '3+ filters passed', rows: A, lead: true },
+      { label: histSplit === 'sub' ? 'Under 60x' : 'Fewer than 3', rows: B, lead: false }
+    ];
+    const maxAbs = Math.max(10, ...hist.map((h) => Math.abs(g(h))));
+    const sum = document.getElementById('rail-sum');
+    sum.replaceChildren();
+    groups.forEach((gr) => {
+      const a = avg(gr.rows.map(g));
+      const wins = gr.rows.filter((h) => g(h) > 0).length;
+      const row = el('div', 'rs-row' + (gr.lead ? ' is-lead' : ''));
+      const label = el('div', 'rs-label');
+      label.append(el('span', null, gr.label), el('span', 'rs-n mono', `${gr.rows.length} IPOs · ${wins} up`));
+      const bar = el('div', 'rs-bar');
+      const fill = el('i');
+      fill.style.setProperty('--w', a == null ? '0%' : Math.max(2, Math.abs(a) / maxAbs * 100) + '%');
+      if (a != null && a < 0) fill.classList.add('neg');
+      bar.append(fill);
+      row.append(label, bar, el('div', 'rs-val mono', a == null ? '—' : signed(a)));
+      sum.append(row);
+    });
+    const list = document.getElementById('rail-list');
+    list.replaceChildren();
+    hist.forEach((h) => {
+      const li = el('li', 'hr' + (histOpen === h.company ? ' is-open' : '') + (inGroup(h) ? ' is-lead' : ''));
+      const b = el('button');
+      b.type = 'button';
+      b.setAttribute('aria-expanded', String(histOpen === h.company));
+      const top = el('div', 'hr-top');
+      top.append(el('span', 'hr-name', h.company), el('span', 'hr-date mono', fmtDate(h.listed)));
+      const mid = el('div', 'hr-mid');
+      const v = g(h);
+      const bar = el('div', 'hr-bar');
+      const fill = el('i', v < 0 ? 'neg' : '');
+      fill.style.setProperty('--w', Math.max(1.5, Math.abs(v) / maxAbs * 50) + '%');
+      bar.append(fill);
+      mid.append(miniStrip(h._h.v, `${h._h.passed} of ${N} filters passed`), bar, el('span', 'hr-val mono' + (v < 0 ? ' is-neg' : ''), signed(v)));
+      b.append(top, mid);
+      b.addEventListener('click', () => { histOpen = histOpen === h.company ? null : h.company; renderRail(); });
+      li.append(b);
+      if (histOpen === h.company) {
+        const dl = el('dl', 'hr-detail');
+        [['Fresh issue', h.fresh_pct == null ? '—' : pct(h.fresh_pct)], ['D/E', h.de == null ? '—' : `${h.de.toFixed(2)}×`],
+          ['ROE', h.roe == null ? '—' : pct(h.roe)], ['PAT margin', h.pat_margin == null ? '—' : pct(h.pat_margin)],
+          ['Subscribed', `${h.sub_x}x`], ['QIB', h.qib_x == null ? '—' : `${h.qib_x}x`],
+          ['Listing open', signed(h.gain_open)], ['Listing close', signed(h.gain_close)]].forEach(([k, val]) => dl.append(el('dt', null, k), el('dd', 'mono', val)));
+        li.append(dl);
+      }
+      list.append(li);
+    });
+  }
+
+  // Rail drawer on narrow screens
+  const railBtn = document.getElementById('rail-toggle');
+  if (railBtn) {
+    const setRail = (on) => { document.body.classList.toggle('rail-on', on); railBtn.setAttribute('aria-expanded', String(on)); };
+    railBtn.addEventListener('click', () => setRail(!document.body.classList.contains('rail-on')));
+    document.getElementById('rail-scrim').addEventListener('click', () => setRail(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setRail(false); });
   }
 })();
