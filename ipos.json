@@ -30,7 +30,8 @@
   "promoter_ok": null,
   "promoter_cases": "Not checked. Read the RHP’s outstanding litigation section",
   "peers_ok": null,
-  "peers": "45.8× at the top of the band. No peer P/E found"
+  "peers": "45.8× at the top of the band. No peer P/E found",
+  "groww_url": "https://groww.in/ipo/encube-ethicals-ipo"
  },
  {
   "company": "TMC Transformers",
@@ -73,7 +74,8 @@
   "promoter_ok": true,
   "promoter_cases": "No criminal or material civil cases. 7 small tax matters, about ₹0.16 cr in total",
   "peers_ok": null,
-  "peers": "No peer P/E found"
+  "peers": "No peer P/E found",
+  "groww_url": "https://groww.in/ipo/tmc-transformers-india-ipo"
  },
  {
   "company": "Travelstack Tech",
@@ -98,7 +100,8 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "groww_url": "https://groww.in/ipo/travelstack-tech-ipo"
  },
  {
   "company": "Mehta Hitech Industries",
@@ -126,7 +129,8 @@
   "loss": false,
   "peers_ok": true,
   "peers": "About 33–35× vs MacPower CNC 62× and Jyoti CNC 70×",
-  "promoter_cases": "Nothing found in public reporting. Check the RHP"
+  "promoter_cases": "Nothing found in public reporting. Check the RHP",
+  "groww_url": "https://groww.in/ipo/mehta-hitech-industries-ipo"
  },
  {
   "company": "Milestone Gears",
@@ -151,7 +155,8 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "groww_url": "https://groww.in/ipo/milestone-gears-ipo"
  },
  {
   "company": "Gujarat Victory Forgings",
@@ -179,7 +184,8 @@
   "loss": false,
   "anchor": "₹84.4 cr from anchors on 4 Dec (one source). Investor list not found",
   "peers_ok": true,
-  "peers": "About 22.5× vs Jain Resource Recycling 27.5× (one source)"
+  "peers": "About 22.5× vs Jain Resource Recycling 27.5× (one source)",
+  "groww_url": "https://groww.in/ipo/gujarat-victory-forging-ipo"
  },
  {
   "company": "Veritas Finance",
@@ -206,7 +212,8 @@
   "pat_margin": null,
   "loss": false,
   "peers_ok": false,
-  "peers": "16.7× vs Five Star Business Finance about 10.6×"
+  "peers": "16.7× vs Five Star Business Finance about 10.6×",
+  "groww_url": "https://groww.in/ipo/veritas-finance-ipo"
  },
  {
   "company": "InCred Holdings",
@@ -233,7 +240,8 @@
   "pat_margin": 16.3,
   "loss": false,
   "peers_ok": true,
-  "peers": "20.9× vs a peer average of about 21×. Roughly in line"
+  "peers": "20.9× vs a peer average of about 21×. Roughly in line",
+  "groww_url": "https://groww.in/ipo/incred-holdings-ipo"
  },
  {
   "company": "Lalbaba Engineering",
@@ -258,7 +266,8 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "groww_url": "https://groww.in/ipo/lalbaba-engineering-ipo"
  },
  {
   "company": "Social Worth Technologies",
@@ -283,7 +292,8 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "groww_url": "https://groww.in/ipo/social-worth-technologies-ipo"
  },
  {
   "company": "Atomberg Technologies",
@@ -335,7 +345,8 @@
   "pat_margin": 10.6,
   "loss": false,
   "promoter_ok": false,
-  "promoter_cases": "Subsidiaries face 22 material civil cases and 7 criminal proceedings (about ₹3,969 cr). The Zostel case could force a transfer of up to 7% of shares"
+  "promoter_cases": "Subsidiaries face 22 material civil cases and 7 criminal proceedings (about ₹3,969 cr). The Zostel case could force a transfer of up to 7% of shares",
+  "groww_url": "https://groww.in/ipo/oyo-ipo"
  },
  {
   "company": "Zepto",

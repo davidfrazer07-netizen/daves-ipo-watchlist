@@ -125,6 +125,26 @@
       : unknown >= 6 ? 'Too little data' : 'Mixed';
     return { v, passed, failed, unknown, verdict, pct: Math.round(passed / N * 100) };
   };
+  // Bid button: only on the real last day (India time, before the 5 pm close), and only for issues that
+  // pass both halves of the rules cleanly (no fails, 4+ of 5 in each) or score over 75% overall.
+  const qualifies = (r) => {
+    const a = r._s.v.slice(0, 5), b = r._s.v.slice(5);
+    const clean = (x) => !x.includes(false) && x.filter((y) => y === true).length >= 4;
+    return (clean(a) && clean(b)) || r._s.pct > 75;
+  };
+  const bidOpenNow = (r) => {
+    const n = new Date(Date.now() + 5.5 * 3600e3);
+    const date = n.toISOString().slice(0, 10), mins = n.getUTCHours() * 60 + n.getUTCMinutes();
+    return r.close_date === date && mins < 17 * 60;
+  };
+  const bidButton = (r) => {
+    const u = safeUrl(r.groww_url);
+    if (!u || !qualifies(r) || !bidOpenNow(r) || r.loss || r.promoter_ok === false) return null;
+    const a = el('a', 'bid-btn', 'Bid on Groww');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    a.append(icon('ext'));
+    return a;
+  };
   const vcls = (r) => 'vd-' + r._s.verdict.toLowerCase().replace(/\s+/g, '-');
   const strip = (r) => {
     const s = el('span', 'strip');
@@ -239,6 +259,8 @@
     if (facts) checksBox.append(el('p', 'facts', facts));
     const planBox = el('div', 'plan');
     planBox.append(el('h3', null, 'When to bid'), el('p', null, plan.long));
+    const pb = bidButton(r);
+    if (pb) planBox.append(pb);
     if (Array.isArray(r.sub_trend) && r.sub_trend.length) {
       planBox.append(el('p', 'facts', 'Subscription so far: ' + r.sub_trend.map((t) => `${fmtDate(t.d)} ${t.x}x`).join(' → ')));
     }
@@ -551,6 +573,8 @@
       const read = el('p', 'card-read');
       read.append(document.createTextNode(r.view));
       card.append(head, body, metrics, read);
+      const btn = bidButton(r);
+      if (btn) { const row = el('div', 'bid-row'); row.append(btn, el('span', null, 'Last day. Check it is past 60x, then bid the minimum lot before 4 pm')); card.append(row); }
       if (isOpen) {
         const d = detailGrid(r, plan);
         d.classList.add('card-detail');
@@ -615,7 +639,8 @@
         if (plan.k === 'skip') b.classList.add('is-skip');
         b.title = plan.long;
         b.addEventListener('click', () => focusRow(r.company));
-        names.append(b);
+        const cb = bidButton(r);
+        if (cb) { const w = el('div', 'cd-row'); cb.textContent = 'Bid'; cb.append(icon('ext')); w.append(b, cb); names.append(w); } else names.append(b);
       });
       item.append(names);
       box.append(item);
