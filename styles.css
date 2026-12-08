@@ -333,3 +333,15 @@ td.v-u { color: var(--fg-3); }
   .market-facts li { padding-left: 12px; }
   .seg { overflow-x: auto; max-width: 100%; }
 }
+
+/* Bid day */
+.sw-bid { width: 2px; height: 12px; border-radius: 1px; background: var(--fg); }
+.tl-bid { stroke: var(--fg); stroke-width: 2; stroke-linecap: round; }
+td.bid { white-space: nowrap; }
+.bid-when { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.bid-note { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--fg-3); }
+.bid-today .bid-when, .bid-go .bid-when { color: var(--accent); font-weight: 500; }
+.bid-skip .bid-when { color: var(--fg-2); }
+.bid-skip .bid-note { color: var(--neg); }
+.bid-closed .bid-when, .bid-none .bid-when { color: var(--fg-3); }
+.plan { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }

@@ -51,6 +51,34 @@
   const toDay = (s) => s ? Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5 : null;
   const fmtDate = (s) => s ? `${+s.slice(8, 10)} ${MONTHS[+s.slice(5, 7) - 1]}` : null;
   const fmtNum = (v) => v.toLocaleString('en-IN');
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const fmtDay = (s) => `${WD[new Date(toDay(s) * 864e5).getUTCDay()]} ${fmtDate(s)}`;
+  // When to bid: the last day of the issue, once the late institutional money shows how demand is moving.
+  const bidPlan = (r) => {
+    if (!r.close_date) {
+      return r.status === 'Pipeline 2027'
+        ? { k: 'none', when: '—', note: 'Not announced', long: 'No dates yet. The last bidding day goes here once the issue is announced.' }
+        : { k: 'none', when: 'TBC', note: 'Close not confirmed', long: 'The closing date is not confirmed yet. Bid on the last day, once it is known.' };
+    }
+    if (r.close_date < AS_OF) {
+      return { k: 'closed', when: 'Closed', note: `Ended ${fmtDate(r.close_date)}`, long: `Bidding ended on ${fmtDay(r.close_date)}${r.listing_date ? `. It lists on ${fmtDay(r.listing_date)}` : ''}.` };
+    }
+    const today = r.close_date === AS_OF;
+    const when = today ? 'Today' : fmtDay(r.close_date);
+    const day = today ? 'today' : `on ${fmtDay(r.close_date)}`;
+    const fails = r._s.v.slice(0, 4).filter((v) => v === false).length;
+    const sub = r.subscription_x;
+    if (fails >= 3) {
+      return { k: 'skip', when, note: `Skip, fails ${fails} of 4`, long: `The last day is ${day}, but it fails ${fails} of the 4 company filters, so subscription alone should not change the call.` };
+    }
+    if (sub != null && sub >= 60) {
+      return { k: 'go', when, note: `Already ${sub}x`, long: `The last day is ${day}. It is already ${sub}x subscribed, so bid before 4 pm.` };
+    }
+    if (today && sub != null) {
+      return { k: 'skip', when, note: `${sub}x so far, skip`, long: `Today is the last day and it is only ${sub}x subscribed. Skip unless it is past 60x by 3 pm.` };
+    }
+    return { k: today ? 'today' : 'wait', when, note: 'If 60x+ at 3 pm', long: `Bid ${day}. Check the live subscription around 3 pm, when the institutional book fills, and bid before 4 pm only if it is past 60x.` };
+  };
   const safeUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u) ? u : null;
   const isLive = (r) => r.status === 'Open' || r.status === 'Opens this week';
   const FILTERS = {
@@ -203,10 +231,14 @@
       st.append(el('i', 'dot ' + dotCls), document.createTextNode(r.status === 'Listing soon' && r.listing_date ? `Lists ${fmtDate(r.listing_date)}` : r.status));
       c2.append(st);
 
+      const plan = bidPlan(r);
+      const cb = el('td', `bid bid-${plan.k}`);
+      cb.append(el('div', 'bid-when', plan.when), el('div', 'bid-note', plan.note));
+
       const span = [fmtDate(r.open_date), fmtDate(r.close_date)];
       const bid = span[0] && span[1] ? `${span[0]} – ${span[1]}` : span[0] ? `From ${span[0]}` : span[1] ? `Until ${span[1]}` : '—';
       const c3 = el('td', 'mono hide-md' + (bid === '—' ? ' dim' : ''), bid);
-      tr.append(c1, c2, c3);
+      tr.append(c1, c2, cb, c3);
 
       CHECKS.forEach((c, i) => {
         const v = r._s.v[i];
@@ -229,7 +261,7 @@
       const dt = el('tr', 'detail');
       dt.hidden = !isOpen;
       const td = el('td');
-      td.colSpan = 3 + N + 2;
+      td.colSpan = 4 + N + 2;
       const grid = el('div', 'detail-grid');
 
       const checks = el('ul', 'checks');
@@ -245,6 +277,12 @@
       const checksBox = el('div');
       checksBox.append(checks);
       if (facts) checksBox.append(el('p', 'facts', facts));
+      const planBox = el('div', 'plan');
+      planBox.append(el('h3', null, 'When to bid'), el('p', null, plan.long));
+      if (Array.isArray(r.sub_trend) && r.sub_trend.length) {
+        planBox.append(el('p', 'facts', 'Subscription so far: ' + r.sub_trend.map((t) => `${fmtDate(t.d)} ${t.x}x`).join(' → ')));
+      }
+      checksBox.append(planBox);
 
       const forBox = el('div');
       forBox.append(el('h3', null, 'The case for'), el('p', null, r.thesis));
@@ -356,13 +394,17 @@
         mk('circle', { class: 'tl-list', cx: lx, cy: y + rowH / 2, r: 4 }, g);
       }
       mk('rect', { class: 'tl-bar' + (lead ? ' is-short' : ''), x: bx, y: y + 8, width: bw, height: rowH - 16, rx: 3 }, g);
+      if (r.close_date && r.close_date >= AS_OF) {
+        const cx = x(toDay(r.close_date));
+        mk('line', { class: 'tl-bid', x1: cx, x2: cx, y1: y + 5, y2: y + rowH - 5 }, g);
+      }
       const hit = mk('rect', { class: 'tl-row-hit', x: 0, y, width: W, height: rowH }, g);
 
       const show = (ev) => {
         tip.replaceChildren(el('b', null, r.company));
         [
           r.open_date ? `Opens ${fmtDate(r.open_date)}` : 'Open date not confirmed',
-          r.close_date ? `Closes ${fmtDate(r.close_date)}` : 'Close date not confirmed',
+          r.close_date ? `Closes ${fmtDate(r.close_date)}${r.close_date >= AS_OF ? ' · bid day' : ''}` : 'Close date not confirmed',
           r.listing_date ? `Lists ${fmtDate(r.listing_date)}` : 'Listing date not set',
           `${r._s.passed} of ${N} filters passed`
         ].forEach((l) => tip.append(el('div', null, l)));
