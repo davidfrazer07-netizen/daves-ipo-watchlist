@@ -1,5 +1,17 @@
 (() => {
-  const AS_OF = '2026-12-08';
+  // Today in India. Recomputed on every data refresh, so the page rolls over at midnight IST.
+  const istToday = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  let AS_OF = istToday();
+  // Status from the dates, so it is right even between data refreshes
+  const liveStatus = (r) => {
+    if ((r.status || '').startsWith('Pipeline')) return r.status;
+    const o = r.open_date, c = r.close_date, l = r.listing_date;
+    if (l && l <= AS_OF && c && c < AS_OF) return 'Listed';
+    if (c && c < AS_OF) return 'Listing soon';
+    if (o && o <= AS_OF) return 'Open';
+    if (o && (Date.parse(o) - Date.parse(AS_OF)) / 864e5 <= 7) return 'Opens this week';
+    return o ? 'Upcoming' : r.status;
+  };
   const pct = (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
   // One rule set: company quality, how the issue is built, and how the money is behaving.
   // Market condition is judged once for the whole page.
@@ -196,22 +208,70 @@
   let filter = 'active';
   let openRow = null;
 
-  fetch('ipos.json', { cache: 'no-cache' })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((rows) => {
-      data = rows.map((r) => ({ ...r, _s: score(r) }));
+  // Data is refreshed on the server every 15 minutes in market hours; the page re-checks every 5.
+  const REFRESH_MS = 5 * 60e3;
+  let started = false;
+  let lastJson = '';
+  const fmtStamp = (iso) => {
+    const d = new Date(iso);
+    if (isNaN(d)) return null;
+    const ist = new Date(d.getTime() + 5.5 * 3600e3);
+    const h = ist.getUTCHours(), m = String(ist.getUTCMinutes()).padStart(2, '0');
+    const time = `${h % 12 || 12}:${m} ${h < 12 ? 'am' : 'pm'}`;
+    const day = ist.toISOString().slice(0, 10);
+    return day === istToday() ? `${time} today` : `${time}, ${fmtDate(day)}`;
+  };
+  function renderMeta(meta) {
+    const box = document.getElementById('as-of');
+    if (box && meta && meta.updated_at) {
+      const t = fmtStamp(meta.updated_at);
+      box.textContent = t ? `Data updated ${t}` : '';
+      box.title = meta.checked_at ? `Last checked ${fmtStamp(meta.checked_at)} IST` : '';
+    }
+    const wk = document.getElementById('week-of');
+    if (wk) {
+      const d = new Date(AS_OF + 'T00:00:00Z');
+      d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+      wk.textContent = `Week of ${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })} ${d.getUTCFullYear()}`;
+    }
+    const span = document.getElementById('s-active-sub');
+    const live = data.filter(isLive);
+    if (span && live.length) {
+      const o = live.map((r) => r.open_date).filter(Boolean).sort()[0];
+      const c = live.map((r) => r.close_date).filter(Boolean).sort().pop();
+      span.textContent = o && c ? `Mainboard issues, ${fmtDate(o < AS_OF ? AS_OF : o)}–${fmtDate(c)}` : 'Mainboard issues';
+    }
+  }
+  function load() {
+    const bust = { cache: 'no-cache' };
+    return Promise.all([
+      fetch('ipos.json', bust).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+      fetch('meta.json', bust).then((r) => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([text, meta]) => {
+      const day = istToday();
+      if (text === lastJson && day === AS_OF) { renderMeta(meta); return; }
+      lastJson = text;
+      AS_OF = day;
+      data = JSON.parse(text).map((r) => { const x = { ...r, status: liveStatus(r) }; x._s = score(x); return x; });
       renderHead();
       renderCountdown();
       renderCounts();
       renderRows();
       renderSources();
       renderTimeline();
-      new ResizeObserver(() => renderTimeline()).observe(document.getElementById('timeline'));
-      setInterval(renderCountdown, 30000);
-    })
-    .catch(() => {
-      document.getElementById('lede').textContent = 'The IPO list could not be loaded. Refresh to try again.';
+      renderMeta(meta);
+      if (!started) {
+        started = true;
+        new ResizeObserver(() => renderTimeline()).observe(document.getElementById('timeline'));
+        setInterval(renderCountdown, 30000);
+        setInterval(() => { if (!document.hidden) load().catch(() => {}); }, REFRESH_MS);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) load().catch(() => {}); });
+      }
     });
+  }
+  load().catch(() => {
+    if (!started) document.getElementById('lede').textContent = 'The IPO list could not be loaded. Refresh to try again.';
+  });
 
   function renderHead() {
     const live = data.filter(isLive);
@@ -691,10 +751,13 @@
   // ---- Track record rail ----
   let hist = [], histBasis = 'close', histSplit = 'sub', histOpen = null;
   const hScore = (h) => score({ ...h, subscription_x: h.sub_x });
-  const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
-  const signed = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
+  const avg = (a) => (a = a.filter((x) => x != null)).length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+  const signed = (v) => v == null ? '—' : `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
   fetch('history.json', { cache: 'no-cache' }).then((r) => r.json()).then((rows) => {
     hist = rows.map((h) => ({ ...h, _h: hScore(h) }));
+    const sub = document.querySelector('.rail .panel-sub');
+    const ds = hist.map((h) => h.listed).filter(Boolean).sort();
+    if (sub && ds.length) sub.textContent = `The last ${hist.length} mainboard listings, ${fmtDate(ds[0])} to ${fmtDate(ds[ds.length - 1])}, run through the same rules`;
     document.querySelectorAll('#rail-basis button').forEach((b) => b.addEventListener('click', () => { histBasis = b.dataset.b; renderRail(); }));
     document.querySelectorAll('#rail-split button').forEach((b) => b.addEventListener('click', () => { histSplit = b.dataset.s; renderRail(); }));
     renderRail();
@@ -710,7 +773,7 @@
       { label: histSplit === 'sub' ? 'Subscribed 60x+' : '3+ rules passed', rows: A, lead: true },
       { label: histSplit === 'sub' ? 'Under 60x' : 'Fewer than 3', rows: B, lead: false }
     ];
-    const maxAbs = Math.max(10, ...hist.map((h) => Math.abs(g(h))));
+    const maxAbs = Math.max(10, ...hist.map((h) => Math.abs(g(h) || 0)));
     const sum = document.getElementById('rail-sum');
     sum.replaceChildren();
     groups.forEach((gr) => {
@@ -740,7 +803,7 @@
       const v = g(h);
       const bar = el('div', 'hr-bar');
       const fill = el('i', v < 0 ? 'neg' : '');
-      fill.style.setProperty('--w', Math.max(1.5, Math.abs(v) / maxAbs * 50) + '%');
+      fill.style.setProperty('--w', v == null ? '0%' : Math.max(1.5, Math.abs(v) / maxAbs * 50) + '%');
       bar.append(fill);
       mid.append(miniStrip(h._h.v, `${h._h.passed} of ${N} rules passed`), bar, el('span', 'hr-val mono' + (v < 0 ? ' is-neg' : ''), signed(v)));
       b.append(top, mid);

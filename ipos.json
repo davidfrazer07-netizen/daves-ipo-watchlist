@@ -7,11 +7,11 @@
   "close_date": "2026-12-07",
   "listing_date": "2026-12-10",
   "price_band": "₹625–657",
-  "price_hi": 657,
+  "price_hi": 657.0,
   "issue_cr": 2831,
   "fresh_pct": 0,
   "pe": 45.8,
-  "gmp_pct": 34.7,
+  "gmp_pct": 34.9,
   "subscription_x": 82,
   "fy26_revenue_cr": 1848.7,
   "fy26_pat_cr": 436.7,
@@ -36,16 +36,16 @@
  {
   "company": "TMC Transformers",
   "sector": "Power equipment",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-04",
   "close_date": "2026-12-08",
   "listing_date": "2026-12-11",
   "price_band": "₹611–642",
-  "price_hi": 642,
+  "price_hi": 642.0,
   "issue_cr": 550,
   "fresh_pct": 100,
   "pe": null,
-  "gmp_pct": 3.7,
+  "gmp_pct": 0.8,
   "subscription_x": 1.3,
   "fy26_revenue_cr": 417.2,
   "fy26_pat_cr": 95.7,
@@ -80,16 +80,16 @@
  {
   "company": "Travelstack Tech",
   "sector": "Travel tech",
-  "status": "Open",
-  "open_date": null,
+  "status": "Listing soon",
+  "open_date": "2026-12-04",
   "close_date": "2026-12-08",
-  "listing_date": null,
+  "listing_date": "2026-12-11",
   "price_band": "₹166–175",
-  "price_hi": 175,
+  "price_hi": 175.0,
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
-  "gmp_pct": 0.6,
+  "gmp_pct": 0.0,
   "subscription_x": null,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -111,12 +111,12 @@
   "close_date": "2026-12-10",
   "listing_date": "2026-12-15",
   "price_band": "₹225–240",
-  "price_hi": 240,
+  "price_hi": 240.0,
   "issue_cr": 154,
   "fresh_pct": 100,
   "pe": null,
   "gmp_pct": 12.1,
-  "subscription_x": null,
+  "subscription_x": 5.75,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for final subscription",
@@ -131,7 +131,13 @@
   "peers": "About 33–35× vs MacPower CNC 62× and Jyoti CNC 70×",
   "promoter_cases": "Nothing found in public reporting. Check the RHP",
   "groww_url": "https://groww.in/ipo/mehta-hitech-industries-ipo",
-  "lot_size": 60
+  "lot_size": 60,
+  "sub_trend": [
+   {
+    "d": "2026-12-09",
+    "x": 5.75
+   }
+  ]
  },
  {
   "company": "Milestone Gears",
@@ -141,12 +147,12 @@
   "close_date": "2026-12-10",
   "listing_date": null,
   "price_band": "₹211–222",
-  "price_hi": 222,
+  "price_hi": 222.0,
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": 2.3,
-  "subscription_x": null,
+  "subscription_x": 0.2,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for QIB demand",
@@ -157,7 +163,14 @@
   "roe": null,
   "pat_margin": null,
   "loss": false,
-  "groww_url": "https://groww.in/ipo/milestone-gears-ipo"
+  "groww_url": "https://groww.in/ipo/milestone-gears-ipo",
+  "lot_size": 67,
+  "sub_trend": [
+   {
+    "d": "2026-12-09",
+    "x": 0.2
+   }
+  ]
  },
  {
   "company": "Gujarat Victory Forgings",
@@ -167,11 +180,11 @@
   "close_date": "2026-12-09",
   "listing_date": "2026-12-14",
   "price_band": "₹142–152",
-  "price_hi": 152,
+  "price_hi": 152.0,
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
-  "gmp_pct": 5.3,
+  "gmp_pct": 3.3,
   "subscription_x": null,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -192,17 +205,17 @@
  {
   "company": "Veritas Finance",
   "sector": "NBFC (small-business loans)",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-09",
   "close_date": "2026-12-11",
   "listing_date": null,
   "price_band": "₹333–351",
-  "price_hi": 351,
+  "price_hi": 351.0,
   "issue_cr": 1184,
   "fresh_pct": 76,
   "pe": 16.7,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.05,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Lean avoid",
@@ -215,22 +228,29 @@
   "loss": false,
   "peers_ok": false,
   "peers": "16.7× vs Five Star Business Finance about 10.6×",
-  "groww_url": "https://groww.in/ipo/veritas-finance-ipo"
+  "groww_url": "https://groww.in/ipo/veritas-finance-ipo",
+  "lot_size": 42,
+  "sub_trend": [
+   {
+    "d": "2026-12-09",
+    "x": 0.05
+   }
+  ]
  },
  {
   "company": "InCred Holdings",
   "sector": "NBFC (consumer & MSME)",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-09",
   "close_date": "2026-12-11",
   "listing_date": null,
   "price_band": "₹123–130",
-  "price_hi": 130,
+  "price_hi": 130.0,
   "issue_cr": 1494,
   "fresh_pct": 50.2,
   "pe": 20.9,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.5,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for final subscription",
@@ -243,7 +263,14 @@
   "loss": false,
   "peers_ok": true,
   "peers": "20.9× vs a peer average of about 21×. Roughly in line",
-  "groww_url": "https://groww.in/ipo/incred-holdings-ipo"
+  "groww_url": "https://groww.in/ipo/incred-holdings-ipo",
+  "lot_size": 115,
+  "sub_trend": [
+   {
+    "d": "2026-12-09",
+    "x": 0.5
+   }
+  ]
  },
  {
   "company": "Lalbaba Engineering",
@@ -253,7 +280,7 @@
   "close_date": "2026-12-14",
   "listing_date": null,
   "price_band": "₹400–422",
-  "price_hi": 422,
+  "price_hi": 422.0,
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
@@ -269,7 +296,8 @@
   "roe": null,
   "pat_margin": null,
   "loss": false,
-  "groww_url": "https://groww.in/ipo/lalbaba-engineering-ipo"
+  "groww_url": "https://groww.in/ipo/lalbaba-engineering-ipo",
+  "lot_size": 35
  },
  {
   "company": "Social Worth Technologies",
@@ -279,7 +307,7 @@
   "close_date": "2026-12-14",
   "listing_date": null,
   "price_band": "₹170–179",
-  "price_hi": 179,
+  "price_hi": 179.0,
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
@@ -295,7 +323,8 @@
   "roe": null,
   "pat_margin": null,
   "loss": false,
-  "groww_url": "https://groww.in/ipo/social-worth-technologies-ipo"
+  "groww_url": "https://groww.in/ipo/social-worth-technologies-ipo",
+  "lot_size": 83
  },
  {
   "company": "Atomberg Technologies",
@@ -305,7 +334,7 @@
   "close_date": "2026-12-15",
   "listing_date": "2026-12-18",
   "price_band": "₹120–127",
-  "price_hi": 127,
+  "price_hi": 127.0,
   "issue_cr": 1329,
   "fresh_pct": 32,
   "pe": null,
@@ -320,7 +349,8 @@
   "de": null,
   "roe": null,
   "pat_margin": -11.5,
-  "loss": true
+  "loss": true,
+  "groww_url": "https://groww.in/ipo/atomberg-technologies-ipo"
  },
  {
   "company": "OYO (Oravel Stays)",
@@ -330,7 +360,7 @@
   "close_date": "2026-12-15",
   "listing_date": "2026-12-18",
   "price_band": "₹12–13",
-  "price_hi": 13,
+  "price_hi": 13.0,
   "issue_cr": 3350,
   "fresh_pct": 100,
   "pe": 20.6,
@@ -374,7 +404,8 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": true
+  "loss": true,
+  "groww_url": "https://groww.in/ipo/zepto-ipo"
  },
  {
   "company": "PhonePe",
@@ -399,7 +430,8 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": false
+  "loss": false,
+  "groww_url": "https://groww.in/ipo/phonepe-ipo"
  },
  {
   "company": "Flipkart",
@@ -424,6 +456,7 @@
   "de": null,
   "roe": null,
   "pat_margin": null,
-  "loss": true
+  "loss": true,
+  "groww_url": "https://groww.in/ipo/flipkart-ipo"
  }
 ]

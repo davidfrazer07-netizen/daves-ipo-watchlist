@@ -1,0 +1,41 @@
+name: Refresh IPO data
+
+on:
+  schedule:
+    # Every 15 minutes, 9 am to 5:30 pm IST on weekdays (03:30–12:00 UTC)
+    - cron: '*/15 3-12 * * 1-5'
+    # Every 3 hours otherwise, to pick up new announcements and listings
+    - cron: '7 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pull live data
+        run: python scripts/refresh.py
+      - name: Commit if anything changed
+        run: |
+          git add ipos.json history.json meta.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          # Skip commits that only move the "last checked" time, unless an hour has passed
+          if git diff --cached --name-only | grep -qv '^meta.json$' || [ "$(git log -1 --format=%ct -- meta.json 2>/dev/null || echo 0)" -lt "$(( $(date +%s) - 3600 ))" ]; then
+            git config user.name "ipo-data-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh IPO data $(TZ=Asia/Kolkata date '+%d %b %H:%M IST')"
+            git push
+          else
+            echo "Only the check time moved; not committing"
+          fi
