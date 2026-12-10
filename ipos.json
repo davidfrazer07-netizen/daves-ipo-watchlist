@@ -31,7 +31,8 @@
   "promoter_cases": "Not checked. Read the RHP’s outstanding litigation section",
   "peers_ok": null,
   "peers": "45.8× at the top of the band. No peer P/E found",
-  "groww_url": "https://groww.in/ipo/encube-ethicals-ipo"
+  "groww_url": "https://groww.in/ipo/encube-ethicals-ipo",
+  "listing_gain": 43.8
  },
  {
   "company": "TMC Transformers",
@@ -116,7 +117,7 @@
   "fresh_pct": 100,
   "pe": null,
   "gmp_pct": 10.0,
-  "subscription_x": 5.76,
+  "subscription_x": 9.07,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for final subscription",
@@ -139,7 +140,7 @@
    },
    {
     "d": "2026-12-10",
-    "x": 5.76
+    "x": 9.07
    }
   ]
  },
@@ -156,7 +157,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": 2.2,
-  "subscription_x": 0.2,
+  "subscription_x": 0.22,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for QIB demand",
@@ -176,7 +177,7 @@
    },
    {
     "d": "2026-12-10",
-    "x": 0.2
+    "x": 0.22
    }
   ]
  },
@@ -223,7 +224,7 @@
   "fresh_pct": 76,
   "pe": 16.7,
   "gmp_pct": null,
-  "subscription_x": 0.05,
+  "subscription_x": 0.06,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Lean avoid",
@@ -245,7 +246,7 @@
    },
    {
     "d": "2026-12-10",
-    "x": 0.05
+    "x": 0.06
    }
   ]
  },
@@ -262,7 +263,7 @@
   "fresh_pct": 50.2,
   "pe": 20.9,
   "gmp_pct": null,
-  "subscription_x": 0.5,
+  "subscription_x": 0.52,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for final subscription",
@@ -284,7 +285,7 @@
    },
    {
     "d": "2026-12-10",
-    "x": 0.5
+    "x": 0.52
    }
   ]
  },
@@ -301,7 +302,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.04,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Not enough data",
@@ -313,7 +314,13 @@
   "pat_margin": null,
   "loss": false,
   "groww_url": "https://groww.in/ipo/lalbaba-engineering-ipo",
-  "lot_size": 35
+  "lot_size": 35,
+  "sub_trend": [
+   {
+    "d": "2026-12-10",
+    "x": 0.04
+   }
+  ]
  },
  {
   "company": "Social Worth Technologies",
@@ -328,7 +335,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.01,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Not enough data",
@@ -340,7 +347,13 @@
   "pat_margin": null,
   "loss": false,
   "groww_url": "https://groww.in/ipo/social-worth-technologies-ipo",
-  "lot_size": 83
+  "lot_size": 83,
+  "sub_trend": [
+   {
+    "d": "2026-12-10",
+    "x": 0.01
+   }
+  ]
  },
  {
   "company": "Atomberg Technologies",
@@ -366,7 +379,8 @@
   "roe": null,
   "pat_margin": -11.5,
   "loss": true,
-  "groww_url": "https://groww.in/ipo/atomberg-technologies-ipo"
+  "groww_url": "https://groww.in/ipo/atomberg-technologies-ipo",
+  "lot_size": 118
  },
  {
   "company": "OYO (Oravel Stays)",
