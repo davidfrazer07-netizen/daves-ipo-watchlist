@@ -2,7 +2,7 @@
  {
   "company": "Encube Ethicals",
   "sector": "Pharma (topical generics)",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-03",
   "close_date": "2026-12-07",
   "listing_date": "2026-12-10",
@@ -115,8 +115,8 @@
   "issue_cr": 154,
   "fresh_pct": 100,
   "pe": null,
-  "gmp_pct": 12.1,
-  "subscription_x": 5.75,
+  "gmp_pct": 10.0,
+  "subscription_x": 5.76,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Wait for final subscription",
@@ -136,6 +136,10 @@
    {
     "d": "2026-12-09",
     "x": 5.75
+   },
+   {
+    "d": "2026-12-10",
+    "x": 5.76
    }
   ]
  },
@@ -151,7 +155,7 @@
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
-  "gmp_pct": 2.3,
+  "gmp_pct": 2.2,
   "subscription_x": 0.2,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -169,13 +173,17 @@
    {
     "d": "2026-12-09",
     "x": 0.2
+   },
+   {
+    "d": "2026-12-10",
+    "x": 0.2
    }
   ]
  },
  {
   "company": "Gujarat Victory Forgings",
   "sector": "Forgings",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-07",
   "close_date": "2026-12-09",
   "listing_date": "2026-12-14",
@@ -184,7 +192,7 @@
   "issue_cr": null,
   "fresh_pct": null,
   "pe": null,
-  "gmp_pct": 3.3,
+  "gmp_pct": 0.7,
   "subscription_x": null,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -234,6 +242,10 @@
    {
     "d": "2026-12-09",
     "x": 0.05
+   },
+   {
+    "d": "2026-12-10",
+    "x": 0.05
    }
   ]
  },
@@ -269,13 +281,17 @@
    {
     "d": "2026-12-09",
     "x": 0.5
+   },
+   {
+    "d": "2026-12-10",
+    "x": 0.5
    }
   ]
  },
  {
   "company": "Lalbaba Engineering",
   "sector": "Engineering",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-10",
   "close_date": "2026-12-14",
   "listing_date": null,
@@ -302,7 +318,7 @@
  {
   "company": "Social Worth Technologies",
   "sector": "Technology",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-10",
   "close_date": "2026-12-14",
   "listing_date": null,
