@@ -37,7 +37,7 @@
  {
   "company": "TMC Transformers",
   "sector": "Power equipment",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-04",
   "close_date": "2026-12-08",
   "listing_date": "2026-12-11",
@@ -81,7 +81,7 @@
  {
   "company": "Travelstack Tech",
   "sector": "Travel tech",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-04",
   "close_date": "2026-12-08",
   "listing_date": "2026-12-11",
@@ -107,7 +107,7 @@
  {
   "company": "Mehta Hitech Industries",
   "sector": "CNC machine tools",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-08",
   "close_date": "2026-12-10",
   "listing_date": "2026-12-15",
@@ -147,7 +147,7 @@
  {
   "company": "Milestone Gears",
   "sector": "Auto & industrial gears",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-08",
   "close_date": "2026-12-10",
   "listing_date": "2026-12-15",
@@ -223,7 +223,7 @@
   "issue_cr": 1184,
   "fresh_pct": 76,
   "pe": 16.7,
-  "gmp_pct": null,
+  "gmp_pct": 0.8,
   "subscription_x": 0.31,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -247,6 +247,10 @@
    {
     "d": "2026-12-10",
     "x": 0.31
+   },
+   {
+    "d": "2026-12-11",
+    "x": 0.31
    }
   ]
  },
@@ -262,7 +266,7 @@
   "issue_cr": 1494,
   "fresh_pct": 50.2,
   "pe": 20.9,
-  "gmp_pct": null,
+  "gmp_pct": 1.5,
   "subscription_x": 0.69,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
@@ -285,6 +289,10 @@
    },
    {
     "d": "2026-12-10",
+    "x": 0.69
+   },
+   {
+    "d": "2026-12-11",
     "x": 0.69
    }
   ]
@@ -319,6 +327,10 @@
    {
     "d": "2026-12-10",
     "x": 0.39
+   },
+   {
+    "d": "2026-12-11",
+    "x": 0.39
    }
   ]
  },
@@ -352,13 +364,17 @@
    {
     "d": "2026-12-10",
     "x": 0.31
+   },
+   {
+    "d": "2026-12-11",
+    "x": 0.31
    }
   ]
  },
  {
   "company": "Atomberg Technologies",
   "sector": "Consumer durables (BLDC fans)",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-11",
   "close_date": "2026-12-15",
   "listing_date": "2026-12-18",
@@ -385,7 +401,7 @@
  {
   "company": "OYO (Oravel Stays)",
   "sector": "Hospitality tech",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-11",
   "close_date": "2026-12-15",
   "listing_date": "2026-12-18",
