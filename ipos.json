@@ -76,7 +76,8 @@
   "promoter_cases": "No criminal or material civil cases. 7 small tax matters, about ₹0.16 cr in total",
   "peers_ok": null,
   "peers": "No peer P/E found",
-  "groww_url": "https://groww.in/ipo/tmc-transformers-india-ipo"
+  "groww_url": "https://groww.in/ipo/tmc-transformers-india-ipo",
+  "listing_gain": 9.0
  },
  {
   "company": "Travelstack Tech",
@@ -102,7 +103,8 @@
   "roe": null,
   "pat_margin": null,
   "loss": false,
-  "groww_url": "https://groww.in/ipo/travelstack-tech-ipo"
+  "groww_url": "https://groww.in/ipo/travelstack-tech-ipo",
+  "listing_gain": -0.6
  },
  {
   "company": "Mehta Hitech Industries",
@@ -217,7 +219,7 @@
   "status": "Open",
   "open_date": "2026-12-09",
   "close_date": "2026-12-11",
-  "listing_date": null,
+  "listing_date": "2026-12-16",
   "price_band": "₹333–351",
   "price_hi": 351.0,
   "issue_cr": 1184,
@@ -260,7 +262,7 @@
   "status": "Open",
   "open_date": "2026-12-09",
   "close_date": "2026-12-11",
-  "listing_date": null,
+  "listing_date": "2026-12-16",
   "price_band": "₹123–130",
   "price_hi": 130.0,
   "issue_cr": 1494,
@@ -310,7 +312,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.39,
+  "subscription_x": 1.53,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Not enough data",
@@ -330,7 +332,7 @@
    },
    {
     "d": "2026-12-11",
-    "x": 0.39
+    "x": 1.53
    }
   ]
  },
@@ -347,7 +349,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.31,
+  "subscription_x": 0.38,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Not enough data",
@@ -367,7 +369,7 @@
    },
    {
     "d": "2026-12-11",
-    "x": 0.31
+    "x": 0.38
    }
   ]
  },
@@ -384,7 +386,7 @@
   "fresh_pct": 32,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 2.0,
   "fy26_revenue_cr": 1293.8,
   "fy26_pat_cr": -148.8,
   "view": "Fails the filters",
@@ -396,7 +398,13 @@
   "pat_margin": -11.5,
   "loss": true,
   "groww_url": "https://groww.in/ipo/atomberg-technologies-ipo",
-  "lot_size": 118
+  "lot_size": 118,
+  "sub_trend": [
+   {
+    "d": "2026-12-11",
+    "x": 2.0
+   }
+  ]
  },
  {
   "company": "OYO (Oravel Stays)",
@@ -411,7 +419,7 @@
   "fresh_pct": 100,
   "pe": 20.6,
   "gmp_pct": 3.8,
-  "subscription_x": null,
+  "subscription_x": 0.4,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Fails most filters",
@@ -425,7 +433,13 @@
   "promoter_ok": false,
   "promoter_cases": "Subsidiaries face 22 material civil cases and 7 criminal proceedings (about ₹3,969 cr). The Zostel case could force a transfer of up to 7% of shares",
   "groww_url": "https://groww.in/ipo/oyo-ipo",
-  "lot_size": 1153
+  "lot_size": 1153,
+  "sub_trend": [
+   {
+    "d": "2026-12-11",
+    "x": 0.4
+   }
+  ]
  },
  {
   "company": "Zepto",
