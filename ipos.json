@@ -216,7 +216,7 @@
  {
   "company": "Veritas Finance",
   "sector": "NBFC (small-business loans)",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-09",
   "close_date": "2026-12-11",
   "listing_date": "2026-12-16",
@@ -259,7 +259,7 @@
  {
   "company": "InCred Holdings",
   "sector": "NBFC (consumer & MSME)",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-09",
   "close_date": "2026-12-11",
   "listing_date": "2026-12-16",
@@ -333,6 +333,10 @@
    {
     "d": "2026-12-11",
     "x": 1.53
+   },
+   {
+    "d": "2026-12-12",
+    "x": 1.53
    }
   ]
  },
@@ -370,6 +374,10 @@
    {
     "d": "2026-12-11",
     "x": 0.38
+   },
+   {
+    "d": "2026-12-12",
+    "x": 0.38
    }
   ]
  },
@@ -402,6 +410,10 @@
   "sub_trend": [
    {
     "d": "2026-12-11",
+    "x": 2.0
+   },
+   {
+    "d": "2026-12-12",
     "x": 2.0
    }
   ]
@@ -437,6 +449,10 @@
   "sub_trend": [
    {
     "d": "2026-12-11",
+    "x": 0.4
+   },
+   {
+    "d": "2026-12-12",
     "x": 0.4
    }
   ]
@@ -518,5 +534,55 @@
   "pat_margin": null,
   "loss": true,
   "groww_url": "https://groww.in/ipo/flipkart-ipo"
+ },
+ {
+  "company": "Svatantra Microfin",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-16",
+  "close_date": null,
+  "listing_date": "2026-12-23",
+  "price_band": "₹104–110",
+  "price_hi": 110.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://www.svatantramicrofin.com/uploads/Red_Herring_Prospectus_RHP_15646a2967.pdf",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-12",
+  "groww_url": "https://groww.in/ipo/svatantra-microfin-ipo"
+ },
+ {
+  "company": "Sillverton Industries",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-16",
+  "close_date": null,
+  "listing_date": "2026-12-23",
+  "price_band": "₹68–72",
+  "price_hi": 72.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://sillvertonindustries.com/assets/downloads/rhp/red-herring-prospectus.pdf",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-12",
+  "groww_url": "https://groww.in/ipo/sillverton-industries-ipo"
  }
 ]
