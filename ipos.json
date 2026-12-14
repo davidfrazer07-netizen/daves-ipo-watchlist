@@ -1,80 +1,8 @@
 [
  {
-  "company": "TMC Transformers",
-  "sector": "Power equipment",
-  "status": "Listed",
-  "open_date": "2026-12-04",
-  "close_date": "2026-12-08",
-  "listing_date": "2026-12-11",
-  "price_band": "₹611–642",
-  "price_hi": 642.0,
-  "issue_cr": 550,
-  "fresh_pct": 100,
-  "pe": null,
-  "gmp_pct": 2.0,
-  "subscription_x": 1.3,
-  "fy26_revenue_cr": 417.2,
-  "fy26_pat_cr": 95.7,
-  "view": "Strong profits, weak demand",
-  "thesis": "All fresh issue (₹550 cr); RoNW 62% and PAT margin 23% in FY26.",
-  "risk": "Only ~1.3x subscribed with almost no QIB bids; debt-to-equity 0.66x counting convertible preference shares (0.13x without); top 10 customers are 97% of revenue.",
-  "source_url": "https://www.valueresearchonline.com/stories/230435/tmc-transformers-ipo-review/",
-  "de": 0.66,
-  "roe": 62.3,
-  "pat_margin": 22.9,
-  "loss": false,
-  "sub_trend": [
-   {
-    "d": "2026-12-04",
-    "x": 0.15
-   },
-   {
-    "d": "2026-12-08",
-    "x": 1.3
-   }
-  ],
-  "anchor_ok": null,
-  "anchor": "₹246.6 cr from anchors at ₹642 on 3 Dec. Investor list not published in what we found",
-  "qib_ok": false,
-  "qib": "About 0x on day 1, 1.3x overall",
-  "promoter_ok": true,
-  "promoter_cases": "No criminal or material civil cases. 7 small tax matters, about ₹0.16 cr in total",
-  "peers_ok": null,
-  "peers": "No peer P/E found",
-  "groww_url": "https://groww.in/ipo/tmc-transformers-india-ipo",
-  "listing_gain": 9.0
- },
- {
-  "company": "Travelstack Tech",
-  "sector": "Travel tech",
-  "status": "Listed",
-  "open_date": "2026-12-04",
-  "close_date": "2026-12-08",
-  "listing_date": "2026-12-11",
-  "price_band": "₹166–175",
-  "price_hi": 175.0,
-  "issue_cr": null,
-  "fresh_pct": null,
-  "pe": null,
-  "gmp_pct": 0.0,
-  "subscription_x": null,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Skip",
-  "thesis": "Revenue growing fast.",
-  "risk": "Weak bidding at close and a grey-market premium near zero; profits falling as revenue grows. Key ratios not found.",
-  "source_url": "https://www.newsbytesapp.com/news/business/tmc-transformers-ipo-fully-subscribed-integris-medtech-travelstack-tech-underwhelmed/tldr",
-  "de": null,
-  "roe": null,
-  "pat_margin": null,
-  "loss": false,
-  "groww_url": "https://groww.in/ipo/travelstack-tech-ipo",
-  "listing_gain": -0.6
- },
- {
   "company": "Mehta Hitech Industries",
   "sector": "CNC machine tools",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-08",
   "close_date": "2026-12-10",
   "listing_date": "2026-12-15",
@@ -114,7 +42,7 @@
  {
   "company": "Milestone Gears",
   "sector": "Auto & industrial gears",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-08",
   "close_date": "2026-12-10",
   "listing_date": "2026-12-15",
@@ -268,10 +196,10 @@
  {
   "company": "Lalbaba Engineering",
   "sector": "Engineering",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-10",
   "close_date": "2026-12-14",
-  "listing_date": null,
+  "listing_date": "2026-12-17",
   "price_band": "₹400–422",
   "price_hi": 422.0,
   "issue_cr": null,
@@ -317,10 +245,10 @@
  {
   "company": "Social Worth Technologies",
   "sector": "Technology",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-10",
   "close_date": "2026-12-14",
-  "listing_date": null,
+  "listing_date": "2026-12-17",
   "price_band": "₹170–179",
   "price_hi": 179.0,
   "issue_cr": null,
@@ -376,7 +304,7 @@
   "fresh_pct": 32,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 8.78,
+  "subscription_x": 16.79,
   "fy26_revenue_cr": 1293.8,
   "fy26_pat_cr": -148.8,
   "view": "Fails the filters",
@@ -405,6 +333,10 @@
    {
     "d": "2026-12-14",
     "x": 8.78
+   },
+   {
+    "d": "2026-12-15",
+    "x": 16.79
    }
   ]
  },
@@ -421,7 +353,7 @@
   "fresh_pct": 100,
   "pe": 20.6,
   "gmp_pct": 3.8,
-  "subscription_x": 0.57,
+  "subscription_x": 0.8,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Fails most filters",
@@ -452,6 +384,10 @@
    {
     "d": "2026-12-14",
     "x": 0.57
+   },
+   {
+    "d": "2026-12-15",
+    "x": 0.8
    }
   ]
  },
@@ -584,5 +520,55 @@
   "auto_added": "2026-12-12",
   "groww_url": "https://groww.in/ipo/sillverton-industries-ipo",
   "lot_size": 208
+ },
+ {
+  "company": "Appl Containers",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-17",
+  "close_date": null,
+  "listing_date": "2026-12-24",
+  "price_band": "₹774–819",
+  "price_hi": 819.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://www.applcontainers.com/documents/investors-downloads/offer-documents/APPL_RHP_09.12.26_with_RFS.pdf",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-15",
+  "groww_url": "https://groww.in/ipo/appl-containers-ipo"
+ },
+ {
+  "company": "Carlsberg India",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-17",
+  "close_date": null,
+  "listing_date": "2026-12-24",
+  "price_band": "₹404–425",
+  "price_hi": 425.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://investmentbank.kotak.com//kib-cms/sites/default/files/offer-documets/Carlsberg%20India%20Limited%20-%20RHP.pdf",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-15",
+  "groww_url": "https://groww.in/ipo/carlsberg-india-ipo"
  }
 ]
