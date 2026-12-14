@@ -1,40 +1,5 @@
 [
  {
-  "company": "Encube Ethicals",
-  "sector": "Pharma (topical generics)",
-  "status": "Listed",
-  "open_date": "2026-12-03",
-  "close_date": "2026-12-07",
-  "listing_date": "2026-12-10",
-  "price_band": "₹625–657",
-  "price_hi": 657.0,
-  "issue_cr": 2831,
-  "fresh_pct": 0,
-  "pe": 45.8,
-  "gmp_pct": 34.9,
-  "subscription_x": 82,
-  "fy26_revenue_cr": 1848.7,
-  "fy26_pat_cr": 436.7,
-  "view": "Passes 4 of 5; only the OFS fails",
-  "thesis": "Low debt (0.13x), ROE 25%, PAT margin ~24%, and ~82–86x subscribed with QIBs over 220x. Every listing-day filter but one is met.",
-  "risk": "100% offer for sale (₹2,831 cr), so the company gets no money; 45.8x FY26 P/E; operating cash flow negative in H1 FY27. Bidding has closed; it lists 10 Dec.",
-  "source_url": "https://ipocentral.in/encube-ethicals-ipo-review/",
-  "de": 0.13,
-  "roe": 25.2,
-  "pat_margin": 23.6,
-  "loss": false,
-  "anchor_ok": true,
-  "anchor": "₹846.6 cr from 86 anchors. Indian funds 47.5% via 53 schemes of 22 fund houses, plus T. Rowe Price, Goldman Sachs and Schroders",
-  "qib_ok": true,
-  "qib": "Over 220x",
-  "promoter_ok": null,
-  "promoter_cases": "Not checked. Read the RHP’s outstanding litigation section",
-  "peers_ok": null,
-  "peers": "45.8× at the top of the band. No peer P/E found",
-  "groww_url": "https://groww.in/ipo/encube-ethicals-ipo",
-  "listing_gain": 43.8
- },
- {
   "company": "TMC Transformers",
   "sector": "Power equipment",
   "status": "Listed",
@@ -186,7 +151,7 @@
  {
   "company": "Gujarat Victory Forgings",
   "sector": "Forgings",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-07",
   "close_date": "2026-12-09",
   "listing_date": "2026-12-14",
@@ -211,7 +176,8 @@
   "peers_ok": true,
   "peers": "About 22.5× vs Jain Resource Recycling 27.5× (one source)",
   "groww_url": "https://groww.in/ipo/gujarat-victory-forging-ipo",
-  "lot_size": 98
+  "lot_size": 98,
+  "listing_gain": 0.0
  },
  {
   "company": "Veritas Finance",
@@ -312,7 +278,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.53,
+  "subscription_x": 8.66,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Not enough data",
@@ -341,6 +307,10 @@
    {
     "d": "2026-12-13",
     "x": 1.53
+   },
+   {
+    "d": "2026-12-14",
+    "x": 8.66
    }
   ]
  },
@@ -357,7 +327,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.38,
+  "subscription_x": 0.58,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Not enough data",
@@ -386,6 +356,10 @@
    {
     "d": "2026-12-13",
     "x": 0.38
+   },
+   {
+    "d": "2026-12-14",
+    "x": 0.58
    }
   ]
  },
@@ -402,7 +376,7 @@
   "fresh_pct": 32,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 2.0,
+  "subscription_x": 8.78,
   "fy26_revenue_cr": 1293.8,
   "fy26_pat_cr": -148.8,
   "view": "Fails the filters",
@@ -427,6 +401,10 @@
    {
     "d": "2026-12-13",
     "x": 2.0
+   },
+   {
+    "d": "2026-12-14",
+    "x": 8.78
    }
   ]
  },
@@ -443,7 +421,7 @@
   "fresh_pct": 100,
   "pe": 20.6,
   "gmp_pct": 3.8,
-  "subscription_x": 0.4,
+  "subscription_x": 0.57,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Fails most filters",
@@ -470,6 +448,10 @@
    {
     "d": "2026-12-13",
     "x": 0.4
+   },
+   {
+    "d": "2026-12-14",
+    "x": 0.57
    }
   ]
  },
@@ -556,7 +538,7 @@
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-16",
-  "close_date": null,
+  "close_date": "2026-12-18",
   "listing_date": "2026-12-23",
   "price_band": "₹104–110",
   "price_hi": 110.0,
@@ -574,14 +556,15 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-12",
-  "groww_url": "https://groww.in/ipo/svatantra-microfin-ipo"
+  "groww_url": "https://groww.in/ipo/svatantra-microfin-ipo",
+  "lot_size": 136
  },
  {
   "company": "Sillverton Industries",
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-16",
-  "close_date": null,
+  "close_date": "2026-12-18",
   "listing_date": "2026-12-23",
   "price_band": "₹68–72",
   "price_hi": 72.0,
@@ -599,6 +582,7 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-12",
-  "groww_url": "https://groww.in/ipo/sillverton-industries-ipo"
+  "groww_url": "https://groww.in/ipo/sillverton-industries-ipo",
+  "lot_size": 208
  }
 ]
