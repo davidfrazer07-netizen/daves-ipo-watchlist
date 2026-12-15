@@ -37,7 +37,8 @@
     "d": "2026-12-10",
     "x": 9.07
    }
-  ]
+  ],
+  "listing_gain": 12.5
  },
  {
   "company": "Milestone Gears",
@@ -74,7 +75,8 @@
     "d": "2026-12-10",
     "x": 0.22
    }
-  ]
+  ],
+  "listing_gain": 2.3
  },
  {
   "company": "Gujarat Victory Forgings",
@@ -304,7 +306,7 @@
   "fresh_pct": 32,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 16.79,
+  "subscription_x": 27.4,
   "fy26_revenue_cr": 1293.8,
   "fy26_pat_cr": -148.8,
   "view": "Fails the filters",
@@ -336,7 +338,7 @@
    },
    {
     "d": "2026-12-15",
-    "x": 16.79
+    "x": 27.4
    }
   ]
  },
@@ -353,7 +355,7 @@
   "fresh_pct": 100,
   "pe": 20.6,
   "gmp_pct": 3.8,
-  "subscription_x": 0.8,
+  "subscription_x": 1.05,
   "fy26_revenue_cr": null,
   "fy26_pat_cr": null,
   "view": "Fails most filters",
@@ -387,7 +389,7 @@
    },
    {
     "d": "2026-12-15",
-    "x": 0.8
+    "x": 1.05
    }
   ]
  },
@@ -526,7 +528,7 @@
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-17",
-  "close_date": null,
+  "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
   "price_band": "₹774–819",
   "price_hi": 819.0,
@@ -544,14 +546,15 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-15",
-  "groww_url": "https://groww.in/ipo/appl-containers-ipo"
+  "groww_url": "https://groww.in/ipo/appl-containers-ipo",
+  "lot_size": 18
  },
  {
   "company": "Carlsberg India",
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-17",
-  "close_date": null,
+  "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
   "price_band": "₹404–425",
   "price_hi": 425.0,
@@ -569,6 +572,7 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-15",
-  "groww_url": "https://groww.in/ipo/carlsberg-india-ipo"
+  "groww_url": "https://groww.in/ipo/carlsberg-india-ipo",
+  "lot_size": 35
  }
 ]
