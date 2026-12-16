@@ -200,7 +200,7 @@
  {
   "company": "Lalbaba Engineering",
   "sector": "Engineering",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-10",
   "close_date": "2026-12-14",
   "listing_date": "2026-12-17",
@@ -249,7 +249,7 @@
  {
   "company": "Social Worth Technologies",
   "sector": "Technology",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-10",
   "close_date": "2026-12-14",
   "listing_date": "2026-12-17",
@@ -502,6 +502,10 @@
    {
     "d": "2026-12-16",
     "x": 0.37
+   },
+   {
+    "d": "2026-12-17",
+    "x": 0.37
    }
   ]
  },
@@ -534,13 +538,17 @@
    {
     "d": "2026-12-16",
     "x": 1.06
+   },
+   {
+    "d": "2026-12-17",
+    "x": 1.06
    }
   ]
  },
  {
   "company": "Appl Containers",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -566,7 +574,7 @@
  {
   "company": "Carlsberg India",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -592,7 +600,7 @@
  {
   "company": "Ujin Pharma",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -644,7 +652,7 @@
  {
   "company": "Hotel Polo Towers",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": null,
