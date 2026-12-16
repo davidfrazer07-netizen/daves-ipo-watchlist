@@ -150,7 +150,8 @@
     "d": "2026-12-11",
     "x": 0.31
    }
-  ]
+  ],
+  "listing_gain": -7.4
  },
  {
   "company": "InCred Holdings",
@@ -193,7 +194,8 @@
     "d": "2026-12-11",
     "x": 0.69
    }
-  ]
+  ],
+  "listing_gain": -0.2
  },
  {
   "company": "Lalbaba Engineering",
@@ -484,7 +486,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.37,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -495,7 +497,13 @@
   "loss": null,
   "auto_added": "2026-12-12",
   "groww_url": "https://groww.in/ipo/svatantra-microfin-ipo",
-  "lot_size": 136
+  "lot_size": 136,
+  "sub_trend": [
+   {
+    "d": "2026-12-16",
+    "x": 0.37
+   }
+  ]
  },
  {
   "company": "Sillverton Industries",
@@ -510,7 +518,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 1.06,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -521,7 +529,13 @@
   "loss": null,
   "auto_added": "2026-12-12",
   "groww_url": "https://groww.in/ipo/sillverton-industries-ipo",
-  "lot_size": 208
+  "lot_size": 208,
+  "sub_trend": [
+   {
+    "d": "2026-12-16",
+    "x": 1.06
+   }
+  ]
  },
  {
   "company": "Appl Containers",
@@ -606,7 +620,7 @@
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-18",
-  "close_date": null,
+  "close_date": "2026-12-22",
   "listing_date": "2026-12-28",
   "price_band": "₹512–539",
   "price_hi": 539.0,
@@ -624,7 +638,8 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-16",
-  "groww_url": "https://groww.in/ipo/anjali-labtech-ipo"
+  "groww_url": "https://groww.in/ipo/anjali-labtech-ipo",
+  "lot_size": 27
  },
  {
   "company": "Hotel Polo Towers",
