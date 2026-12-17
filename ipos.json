@@ -488,7 +488,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.44,
+  "subscription_x": 0.47,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -507,7 +507,7 @@
    },
    {
     "d": "2026-12-17",
-    "x": 0.44
+    "x": 0.47
    }
   ]
  },
@@ -524,7 +524,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.68,
+  "subscription_x": 2.21,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -543,7 +543,7 @@
    },
    {
     "d": "2026-12-17",
-    "x": 1.68
+    "x": 2.21
    }
   ]
  },
@@ -560,7 +560,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 3.16,
+  "subscription_x": 3.26,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -575,7 +575,7 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 3.16
+    "x": 3.26
    }
   ]
  },
@@ -592,7 +592,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.54,
+  "subscription_x": 0.8,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -607,7 +607,7 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 0.54
+    "x": 0.8
    }
   ]
  },
@@ -624,7 +624,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.32,
+  "subscription_x": 0.43,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -639,7 +639,7 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 0.32
+    "x": 0.43
    }
   ]
  },
