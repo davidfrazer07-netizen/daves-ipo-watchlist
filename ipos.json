@@ -244,7 +244,8 @@
     "d": "2026-12-14",
     "x": 8.66
    }
-  ]
+  ],
+  "listing_gain": 25.6
  },
  {
   "company": "Social Worth Technologies",
@@ -293,7 +294,8 @@
     "d": "2026-12-14",
     "x": 0.58
    }
-  ]
+  ],
+  "listing_gain": -0.6
  },
  {
   "company": "Atomberg Technologies",
@@ -486,7 +488,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.37,
+  "subscription_x": 0.39,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -505,7 +507,7 @@
    },
    {
     "d": "2026-12-17",
-    "x": 0.37
+    "x": 0.39
    }
   ]
  },
@@ -522,7 +524,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.06,
+  "subscription_x": 1.17,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -541,7 +543,7 @@
    },
    {
     "d": "2026-12-17",
-    "x": 1.06
+    "x": 1.17
    }
   ]
  },
@@ -558,7 +560,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.01,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -569,7 +571,13 @@
   "loss": null,
   "auto_added": "2026-12-15",
   "groww_url": "https://groww.in/ipo/appl-containers-ipo",
-  "lot_size": 18
+  "lot_size": 18,
+  "sub_trend": [
+   {
+    "d": "2026-12-17",
+    "x": 0.01
+   }
+  ]
  },
  {
   "company": "Carlsberg India",
@@ -584,7 +592,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.06,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -595,7 +603,13 @@
   "loss": null,
   "auto_added": "2026-12-15",
   "groww_url": "https://groww.in/ipo/carlsberg-india-ipo",
-  "lot_size": 35
+  "lot_size": 35,
+  "sub_trend": [
+   {
+    "d": "2026-12-17",
+    "x": 0.06
+   }
+  ]
  },
  {
   "company": "Ujin Pharma",
@@ -610,7 +624,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.03,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -621,7 +635,13 @@
   "loss": null,
   "auto_added": "2026-12-16",
   "groww_url": "https://groww.in/ipo/ujin-pharma-ipo",
-  "lot_size": 90
+  "lot_size": 90,
+  "sub_trend": [
+   {
+    "d": "2026-12-17",
+    "x": 0.03
+   }
+  ]
  },
  {
   "company": "Anjali Labtech",
@@ -662,7 +682,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.03,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -673,6 +693,12 @@
   "loss": null,
   "auto_added": "2026-12-16",
   "groww_url": "https://groww.in/ipo/hotel-polo-towers-ipo",
-  "lot_size": 55
+  "lot_size": 55,
+  "sub_trend": [
+   {
+    "d": "2026-12-17",
+    "x": 0.03
+   }
+  ]
  }
 ]
