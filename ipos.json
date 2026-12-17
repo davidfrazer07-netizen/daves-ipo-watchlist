@@ -79,37 +79,6 @@
   "listing_gain": 2.3
  },
  {
-  "company": "Gujarat Victory Forgings",
-  "sector": "Forgings",
-  "status": "Listed",
-  "open_date": "2026-12-07",
-  "close_date": "2026-12-09",
-  "listing_date": "2026-12-14",
-  "price_band": "₹142–152",
-  "price_hi": 152.0,
-  "issue_cr": null,
-  "fresh_pct": null,
-  "pe": null,
-  "gmp_pct": 0.0,
-  "subscription_x": null,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Not enough data",
-  "thesis": "No independent review found.",
-  "risk": "Read the RHP before bidding.",
-  "source_url": "https://ipotrack.in/",
-  "de": null,
-  "roe": null,
-  "pat_margin": null,
-  "loss": false,
-  "anchor": "₹84.4 cr from anchors on 4 Dec (one source). Investor list not found",
-  "peers_ok": true,
-  "peers": "About 22.5× vs Jain Resource Recycling 27.5× (one source)",
-  "groww_url": "https://groww.in/ipo/gujarat-victory-forging-ipo",
-  "lot_size": 98,
-  "listing_gain": 0.0
- },
- {
   "company": "Veritas Finance",
   "sector": "NBFC (small-business loans)",
   "status": "Listed",
@@ -300,7 +269,7 @@
  {
   "company": "Atomberg Technologies",
   "sector": "Consumer durables (BLDC fans)",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-11",
   "close_date": "2026-12-15",
   "listing_date": "2026-12-18",
@@ -349,7 +318,7 @@
  {
   "company": "OYO (Oravel Stays)",
   "sector": "Hospitality tech",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-11",
   "close_date": "2026-12-15",
   "listing_date": "2026-12-18",
@@ -508,6 +477,10 @@
    {
     "d": "2026-12-17",
     "x": 0.47
+   },
+   {
+    "d": "2026-12-18",
+    "x": 0.47
    }
   ]
  },
@@ -544,6 +517,10 @@
    {
     "d": "2026-12-17",
     "x": 2.21
+   },
+   {
+    "d": "2026-12-18",
+    "x": 2.21
    }
   ]
  },
@@ -575,6 +552,10 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
+    "x": 3.26
+   },
+   {
+    "d": "2026-12-18",
     "x": 3.26
    }
   ]
@@ -608,6 +589,10 @@
    {
     "d": "2026-12-17",
     "x": 0.8
+   },
+   {
+    "d": "2026-12-18",
+    "x": 0.8
    }
   ]
  },
@@ -640,13 +625,17 @@
    {
     "d": "2026-12-17",
     "x": 0.43
+   },
+   {
+    "d": "2026-12-18",
+    "x": 0.43
    }
   ]
  },
  {
   "company": "Anjali Labtech",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-18",
   "close_date": "2026-12-22",
   "listing_date": "2026-12-28",
@@ -698,13 +687,17 @@
    {
     "d": "2026-12-17",
     "x": 0.05
+   },
+   {
+    "d": "2026-12-18",
+    "x": 0.05
    }
   ]
  },
  {
   "company": "NDR INVIT Trust",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-18",
   "close_date": null,
   "listing_date": "2026-12-31",
