@@ -488,7 +488,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.39,
+  "subscription_x": 0.44,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -507,7 +507,7 @@
    },
    {
     "d": "2026-12-17",
-    "x": 0.39
+    "x": 0.44
    }
   ]
  },
@@ -524,7 +524,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.17,
+  "subscription_x": 1.68,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -543,7 +543,7 @@
    },
    {
     "d": "2026-12-17",
-    "x": 1.17
+    "x": 1.68
    }
   ]
  },
@@ -560,7 +560,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.01,
+  "subscription_x": 3.16,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -575,7 +575,7 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 0.01
+    "x": 3.16
    }
   ]
  },
@@ -592,7 +592,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.06,
+  "subscription_x": 0.54,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -607,7 +607,7 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 0.06
+    "x": 0.54
    }
   ]
  },
@@ -624,7 +624,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.03,
+  "subscription_x": 0.32,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -639,7 +639,7 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 0.03
+    "x": 0.32
    }
   ]
  },
@@ -682,7 +682,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.03,
+  "subscription_x": 0.05,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -697,8 +697,33 @@
   "sub_trend": [
    {
     "d": "2026-12-17",
-    "x": 0.03
+    "x": 0.05
    }
   ]
+ },
+ {
+  "company": "NDR INVIT Trust",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-18",
+  "close_date": null,
+  "listing_date": "2026-12-31",
+  "price_band": "₹144–145",
+  "price_hi": 145.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://www.icicisecurities.com/console/uploads/actual/NDR-INVIT-TRUST---OFFER-DOCUMENT_1796926291_81.pdf",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-17",
+  "groww_url": "https://groww.in/ipo/ndr-invit-trust-ipo"
  }
 ]
