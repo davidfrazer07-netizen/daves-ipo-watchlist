@@ -313,7 +313,8 @@
     "d": "2026-12-15",
     "x": 27.4
    }
-  ]
+  ],
+  "listing_gain": 30.7
  },
  {
   "company": "OYO (Oravel Stays)",
@@ -364,7 +365,8 @@
     "d": "2026-12-15",
     "x": 1.05
    }
-  ]
+  ],
+  "listing_gain": 3.8
  },
  {
   "company": "Zepto",
@@ -457,7 +459,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.47,
+  "subscription_x": 1.1,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -480,7 +482,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 0.47
+    "x": 1.1
    }
   ]
  },
@@ -497,7 +499,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 2.21,
+  "subscription_x": 4.31,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -520,7 +522,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 2.21
+    "x": 4.31
    }
   ]
  },
@@ -537,7 +539,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 3.26,
+  "subscription_x": 3.59,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -556,7 +558,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 3.26
+    "x": 3.59
    }
   ]
  },
@@ -573,7 +575,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.8,
+  "subscription_x": 1.78,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -592,7 +594,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 0.8
+    "x": 1.78
    }
   ]
  },
@@ -609,7 +611,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.43,
+  "subscription_x": 1.31,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -628,7 +630,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 0.43
+    "x": 1.31
    }
   ]
  },
@@ -645,7 +647,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 1.99,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -656,7 +658,13 @@
   "loss": null,
   "auto_added": "2026-12-16",
   "groww_url": "https://groww.in/ipo/anjali-labtech-ipo",
-  "lot_size": 27
+  "lot_size": 27,
+  "sub_trend": [
+   {
+    "d": "2026-12-18",
+    "x": 1.99
+   }
+  ]
  },
  {
   "company": "Hotel Polo Towers",
@@ -671,7 +679,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.05,
+  "subscription_x": 0.08,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -690,7 +698,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 0.05
+    "x": 0.08
    }
   ]
  },
@@ -699,7 +707,7 @@
   "sector": "",
   "status": "Open",
   "open_date": "2026-12-18",
-  "close_date": null,
+  "close_date": "2026-12-22",
   "listing_date": "2026-12-31",
   "price_band": "₹144–145",
   "price_hi": 145.0,
@@ -707,7 +715,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": null,
+  "subscription_x": 0.02,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -717,7 +725,14 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-17",
-  "groww_url": "https://groww.in/ipo/ndr-invit-trust-ipo"
+  "groww_url": "https://groww.in/ipo/ndr-invit-trust-ipo",
+  "lot_size": 103,
+  "sub_trend": [
+   {
+    "d": "2026-12-18",
+    "x": 0.02
+   }
+  ]
  },
  {
   "company": "Krishna Buildspace",
