@@ -539,7 +539,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 3.59,
+  "subscription_x": 3.73,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -558,7 +558,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 3.59
+    "x": 3.73
    }
   ]
  },
@@ -575,7 +575,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.78,
+  "subscription_x": 2.32,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -594,7 +594,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 1.78
+    "x": 2.32
    }
   ]
  },
@@ -611,7 +611,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.31,
+  "subscription_x": 1.41,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -630,7 +630,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 1.31
+    "x": 1.41
    }
   ]
  },
@@ -647,7 +647,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.99,
+  "subscription_x": 2.93,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -662,7 +662,7 @@
   "sub_trend": [
    {
     "d": "2026-12-18",
-    "x": 1.99
+    "x": 2.93
    }
   ]
  },
@@ -679,7 +679,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.08,
+  "subscription_x": 0.09,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -698,7 +698,7 @@
    },
    {
     "d": "2026-12-18",
-    "x": 0.08
+    "x": 0.09
    }
   ]
  },
@@ -758,5 +758,55 @@
   "loss": null,
   "auto_added": "2026-12-17",
   "groww_url": "https://groww.in/ipo/krishna-buildspace-ipo"
+ },
+ {
+  "company": "Supreet Chemicals",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-22",
+  "close_date": null,
+  "listing_date": "2026-12-30",
+  "price_band": "₹134–142",
+  "price_hi": 142.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-18",
+  "groww_url": "https://groww.in/ipo/supreet-chemicals-ipo"
+ },
+ {
+  "company": "Sagar Defence Engineering",
+  "sector": "",
+  "status": "Opens this week",
+  "open_date": "2026-12-22",
+  "close_date": null,
+  "listing_date": "2026-12-30",
+  "price_band": "₹93–98",
+  "price_hi": 98.0,
+  "issue_cr": null,
+  "fresh_pct": null,
+  "pe": null,
+  "gmp_pct": null,
+  "subscription_x": null,
+  "view": "New issue. Company figures not checked yet",
+  "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
+  "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
+  "source_url": "https://live.jmfl.com/od/UploadedFiles/48F6B055-33A2-40A5-B3E0-5029D1F8A256.pdf",
+  "de": null,
+  "roe": null,
+  "pat_margin": null,
+  "loss": null,
+  "auto_added": "2026-12-18",
+  "groww_url": "https://groww.in/ipo/sagar-defence-engineering-ipo"
  }
 ]
