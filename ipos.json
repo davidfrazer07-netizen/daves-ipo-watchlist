@@ -1,93 +1,5 @@
 [
  {
-  "company": "Veritas Finance",
-  "sector": "NBFC (small-business loans)",
-  "status": "Listed",
-  "open_date": "2026-12-09",
-  "close_date": "2026-12-11",
-  "listing_date": "2026-12-16",
-  "price_band": "₹333–351",
-  "price_hi": 351.0,
-  "issue_cr": 1184,
-  "fresh_pct": 76,
-  "pe": 16.7,
-  "gmp_pct": 0.8,
-  "subscription_x": 0.31,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Lean avoid",
-  "thesis": "Mostly fresh issue (₹900 cr of ₹1,184 cr); 1.3x post-issue book value.",
-  "risk": "ROE expected near 11%, well under 20%; gross Stage 3 loans up to 2.48%; as a lender its debt-to-equity is structurally high.",
-  "source_url": "https://www.valueresearchonline.com/stories/230465/veritas-finance-ipo-review/",
-  "de": null,
-  "roe": 11,
-  "pat_margin": null,
-  "loss": false,
-  "peers_ok": false,
-  "peers": "16.7× vs Five Star Business Finance about 10.6×",
-  "groww_url": "https://groww.in/ipo/veritas-finance-ipo",
-  "lot_size": 42,
-  "sub_trend": [
-   {
-    "d": "2026-12-09",
-    "x": 0.05
-   },
-   {
-    "d": "2026-12-10",
-    "x": 0.31
-   },
-   {
-    "d": "2026-12-11",
-    "x": 0.31
-   }
-  ],
-  "listing_gain": -7.4
- },
- {
-  "company": "InCred Holdings",
-  "sector": "NBFC (consumer & MSME)",
-  "status": "Listed",
-  "open_date": "2026-12-09",
-  "close_date": "2026-12-11",
-  "listing_date": "2026-12-16",
-  "price_band": "₹123–130",
-  "price_hi": 130.0,
-  "issue_cr": 1494,
-  "fresh_pct": 50.2,
-  "pe": 20.9,
-  "gmp_pct": 1.5,
-  "subscription_x": 0.69,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Wait for final subscription",
-  "thesis": "Just over half fresh (₹750 cr of ₹1,494 cr); FY26 PAT ₹416 cr on ₹2,550 cr revenue (16% margin); NIM 10.1%.",
-  "risk": "RoNW 10.2%, half the 20% bar; debt-to-equity ~3x; personal loans are 58% of AUM.",
-  "source_url": "https://chanakyanipothi.com/incred-holdings-ipo-review/",
-  "de": 3.0,
-  "roe": 10.2,
-  "pat_margin": 16.3,
-  "loss": false,
-  "peers_ok": true,
-  "peers": "20.9× vs a peer average of about 21×. Roughly in line",
-  "groww_url": "https://groww.in/ipo/incred-holdings-ipo",
-  "lot_size": 115,
-  "sub_trend": [
-   {
-    "d": "2026-12-09",
-    "x": 0.5
-   },
-   {
-    "d": "2026-12-10",
-    "x": 0.69
-   },
-   {
-    "d": "2026-12-11",
-    "x": 0.69
-   }
-  ],
-  "listing_gain": -0.2
- },
- {
   "company": "Lalbaba Engineering",
   "sector": "Engineering",
   "status": "Listed",
@@ -484,6 +396,10 @@
    {
     "d": "2026-12-19",
     "x": 3.73
+   },
+   {
+    "d": "2026-12-20",
+    "x": 3.73
    }
   ]
  },
@@ -523,6 +439,10 @@
    },
    {
     "d": "2026-12-19",
+    "x": 2.32
+   },
+   {
+    "d": "2026-12-20",
     "x": 2.32
    }
   ]
@@ -564,6 +484,10 @@
    {
     "d": "2026-12-19",
     "x": 1.41
+   },
+   {
+    "d": "2026-12-20",
+    "x": 1.41
    }
   ]
  },
@@ -599,6 +523,10 @@
    },
    {
     "d": "2026-12-19",
+    "x": 2.93
+   },
+   {
+    "d": "2026-12-20",
     "x": 2.93
    }
   ]
@@ -640,6 +568,10 @@
    {
     "d": "2026-12-19",
     "x": 0.09
+   },
+   {
+    "d": "2026-12-20",
+    "x": 0.09
    }
   ]
  },
@@ -675,6 +607,10 @@
    },
    {
     "d": "2026-12-19",
+    "x": 0.02
+   },
+   {
+    "d": "2026-12-20",
     "x": 0.02
    }
   ]
