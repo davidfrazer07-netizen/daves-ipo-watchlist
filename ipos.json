@@ -1,105 +1,5 @@
 [
  {
-  "company": "Lalbaba Engineering",
-  "sector": "Engineering",
-  "status": "Listed",
-  "open_date": "2026-12-10",
-  "close_date": "2026-12-14",
-  "listing_date": "2026-12-17",
-  "price_band": "₹400–422",
-  "price_hi": 422.0,
-  "issue_cr": null,
-  "fresh_pct": null,
-  "pe": null,
-  "gmp_pct": null,
-  "subscription_x": 8.66,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Not enough data",
-  "thesis": "No independent review found yet.",
-  "risk": "Read the RHP before bidding.",
-  "source_url": "https://www.ipomarket.in/ipo/upcoming",
-  "de": null,
-  "roe": null,
-  "pat_margin": null,
-  "loss": false,
-  "groww_url": "https://groww.in/ipo/lalbaba-engineering-ipo",
-  "lot_size": 35,
-  "sub_trend": [
-   {
-    "d": "2026-12-10",
-    "x": 0.39
-   },
-   {
-    "d": "2026-12-11",
-    "x": 1.53
-   },
-   {
-    "d": "2026-12-12",
-    "x": 1.53
-   },
-   {
-    "d": "2026-12-13",
-    "x": 1.53
-   },
-   {
-    "d": "2026-12-14",
-    "x": 8.66
-   }
-  ],
-  "listing_gain": 25.6
- },
- {
-  "company": "Social Worth Technologies",
-  "sector": "Technology",
-  "status": "Listed",
-  "open_date": "2026-12-10",
-  "close_date": "2026-12-14",
-  "listing_date": "2026-12-17",
-  "price_band": "₹170–179",
-  "price_hi": 179.0,
-  "issue_cr": null,
-  "fresh_pct": null,
-  "pe": null,
-  "gmp_pct": null,
-  "subscription_x": 0.58,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Not enough data",
-  "thesis": "No independent review found yet.",
-  "risk": "Read the RHP before bidding.",
-  "source_url": "https://www.ipomarket.in/ipo/upcoming",
-  "de": null,
-  "roe": null,
-  "pat_margin": null,
-  "loss": false,
-  "groww_url": "https://groww.in/ipo/social-worth-technologies-ipo",
-  "lot_size": 83,
-  "sub_trend": [
-   {
-    "d": "2026-12-10",
-    "x": 0.31
-   },
-   {
-    "d": "2026-12-11",
-    "x": 0.38
-   },
-   {
-    "d": "2026-12-12",
-    "x": 0.38
-   },
-   {
-    "d": "2026-12-13",
-    "x": 0.38
-   },
-   {
-    "d": "2026-12-14",
-    "x": 0.58
-   }
-  ],
-  "listing_gain": -0.6
- },
- {
   "company": "Atomberg Technologies",
   "sector": "Consumer durables (BLDC fans)",
   "status": "Listed",
@@ -400,6 +300,10 @@
    {
     "d": "2026-12-20",
     "x": 3.73
+   },
+   {
+    "d": "2026-12-21",
+    "x": 3.73
    }
   ]
  },
@@ -443,6 +347,10 @@
    },
    {
     "d": "2026-12-20",
+    "x": 2.32
+   },
+   {
+    "d": "2026-12-21",
     "x": 2.32
    }
   ]
@@ -488,6 +396,10 @@
    {
     "d": "2026-12-20",
     "x": 1.41
+   },
+   {
+    "d": "2026-12-21",
+    "x": 1.41
    }
   ]
  },
@@ -527,6 +439,10 @@
    },
    {
     "d": "2026-12-20",
+    "x": 2.93
+   },
+   {
+    "d": "2026-12-21",
     "x": 2.93
    }
   ]
@@ -572,6 +488,10 @@
    {
     "d": "2026-12-20",
     "x": 0.09
+   },
+   {
+    "d": "2026-12-21",
+    "x": 0.09
    }
   ]
  },
@@ -611,6 +531,10 @@
    },
    {
     "d": "2026-12-20",
+    "x": 0.02
+   },
+   {
+    "d": "2026-12-21",
     "x": 0.02
    }
   ]
