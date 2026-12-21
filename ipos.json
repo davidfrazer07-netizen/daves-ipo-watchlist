@@ -1,107 +1,5 @@
 [
  {
-  "company": "Atomberg Technologies",
-  "sector": "Consumer durables (BLDC fans)",
-  "status": "Listed",
-  "open_date": "2026-12-11",
-  "close_date": "2026-12-15",
-  "listing_date": "2026-12-18",
-  "price_band": "₹120–127",
-  "price_hi": 127.0,
-  "issue_cr": 1329,
-  "fresh_pct": 32,
-  "pe": null,
-  "gmp_pct": null,
-  "subscription_x": 27.4,
-  "fy26_revenue_cr": 1293.8,
-  "fy26_pat_cr": -148.8,
-  "view": "Fails the filters",
-  "thesis": "Revenue +35% in FY26 and +48% in H1 FY27; founders not selling.",
-  "risk": "Loss-making every year (FY26 loss ₹149 cr, −11.5% margin); 68% of the issue is offer for sale.",
-  "source_url": "https://inc42.com/buzz/atomberg-sets-%E2%82%B9120-%E2%82%B9127-ipo-price-band-eyes-752-mn-valuation/",
-  "de": null,
-  "roe": null,
-  "pat_margin": -11.5,
-  "loss": true,
-  "groww_url": "https://groww.in/ipo/atomberg-technologies-ipo",
-  "lot_size": 118,
-  "sub_trend": [
-   {
-    "d": "2026-12-11",
-    "x": 2.0
-   },
-   {
-    "d": "2026-12-12",
-    "x": 2.0
-   },
-   {
-    "d": "2026-12-13",
-    "x": 2.0
-   },
-   {
-    "d": "2026-12-14",
-    "x": 8.78
-   },
-   {
-    "d": "2026-12-15",
-    "x": 27.4
-   }
-  ],
-  "listing_gain": 30.7
- },
- {
-  "company": "OYO (Oravel Stays)",
-  "sector": "Hospitality tech",
-  "status": "Listed",
-  "open_date": "2026-12-11",
-  "close_date": "2026-12-15",
-  "listing_date": "2026-12-18",
-  "price_band": "₹12–13",
-  "price_hi": 13.0,
-  "issue_cr": 3350,
-  "fresh_pct": 100,
-  "pe": 20.6,
-  "gmp_pct": 3.8,
-  "subscription_x": 1.05,
-  "fy26_revenue_cr": null,
-  "fy26_pat_cr": null,
-  "view": "Fails most filters",
-  "thesis": "All fresh money (₹3,350 cr); FY26 revenue ₹9,358 cr, up ~50%.",
-  "risk": "Headline FY26 profit of ₹994 cr is mostly a tax credit (~2% margin without it); debt-to-equity 1.1–2.1x; RoNW 12–15%; grey market only ~₹0.5.",
-  "source_url": "https://chanakyanipothi.com/oravel-stays-ipo-review/",
-  "de": 1.14,
-  "roe": 15.2,
-  "pat_margin": 10.6,
-  "loss": false,
-  "promoter_ok": false,
-  "promoter_cases": "Subsidiaries face 22 material civil cases and 7 criminal proceedings (about ₹3,969 cr). The Zostel case could force a transfer of up to 7% of shares",
-  "groww_url": "https://groww.in/ipo/oyo-ipo",
-  "lot_size": 1153,
-  "sub_trend": [
-   {
-    "d": "2026-12-11",
-    "x": 0.4
-   },
-   {
-    "d": "2026-12-12",
-    "x": 0.4
-   },
-   {
-    "d": "2026-12-13",
-    "x": 0.4
-   },
-   {
-    "d": "2026-12-14",
-    "x": 0.57
-   },
-   {
-    "d": "2026-12-15",
-    "x": 1.05
-   }
-  ],
-  "listing_gain": 3.8
- },
- {
   "company": "Zepto",
   "sector": "Quick commerce",
   "status": "Pipeline 2027",
@@ -262,7 +160,7 @@
  {
   "company": "Appl Containers",
   "sector": "",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -310,7 +208,7 @@
  {
   "company": "Carlsberg India",
   "sector": "",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -358,7 +256,7 @@
  {
   "company": "Ujin Pharma",
   "sector": "",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -444,13 +342,17 @@
    {
     "d": "2026-12-21",
     "x": 15.12
+   },
+   {
+    "d": "2026-12-22",
+    "x": 15.12
    }
   ]
  },
  {
   "company": "Hotel Polo Towers",
   "sector": "",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -536,13 +438,17 @@
    {
     "d": "2026-12-21",
     "x": 0.18
+   },
+   {
+    "d": "2026-12-22",
+    "x": 0.18
    }
   ]
  },
  {
   "company": "Krishna Buildspace",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-22",
   "close_date": "2026-12-24",
   "listing_date": "2026-12-30",
@@ -568,7 +474,7 @@
  {
   "company": "Supreet Chemicals",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-22",
   "close_date": "2026-12-24",
   "listing_date": "2026-12-30",
@@ -594,7 +500,7 @@
  {
   "company": "Sagar Defence Engineering",
   "sector": "",
-  "status": "Opens this week",
+  "status": "Open",
   "open_date": "2026-12-22",
   "close_date": "2026-12-24",
   "listing_date": "2026-12-30",
