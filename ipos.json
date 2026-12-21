@@ -272,7 +272,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 3.76,
+  "subscription_x": 7.05,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -303,7 +303,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 3.76
+    "x": 7.05
    }
   ]
  },
@@ -320,7 +320,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 2.39,
+  "subscription_x": 27.66,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -351,7 +351,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 2.39
+    "x": 27.66
    }
   ]
  },
@@ -368,7 +368,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.43,
+  "subscription_x": 6.16,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -399,7 +399,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 1.43
+    "x": 6.16
    }
   ]
  },
@@ -416,7 +416,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 3.28,
+  "subscription_x": 13.13,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -443,7 +443,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 3.28
+    "x": 13.13
    }
   ]
  },
@@ -460,7 +460,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.09,
+  "subscription_x": 0.81,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -491,7 +491,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 0.09
+    "x": 0.81
    }
   ]
  },
@@ -508,7 +508,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.02,
+  "subscription_x": 0.17,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -535,7 +535,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 0.02
+    "x": 0.17
    }
   ]
  },
