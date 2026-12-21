@@ -416,7 +416,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 13.13,
+  "subscription_x": 15.12,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -443,7 +443,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 13.13
+    "x": 15.12
    }
   ]
  },
@@ -453,7 +453,7 @@
   "status": "Open",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
-  "listing_date": null,
+  "listing_date": "2026-12-24",
   "price_band": "₹255–268",
   "price_hi": 268.0,
   "issue_cr": null,
@@ -508,7 +508,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.17,
+  "subscription_x": 0.18,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -535,7 +535,7 @@
    },
    {
     "d": "2026-12-21",
-    "x": 0.17
+    "x": 0.18
    }
   ]
  },
