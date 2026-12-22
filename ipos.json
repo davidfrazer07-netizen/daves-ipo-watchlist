@@ -80,7 +80,7 @@
  {
   "company": "Svatantra Microfin",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-16",
   "close_date": "2026-12-18",
   "listing_date": "2026-12-23",
@@ -120,7 +120,7 @@
  {
   "company": "Sillverton Industries",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-16",
   "close_date": "2026-12-18",
   "listing_date": "2026-12-23",
@@ -304,7 +304,7 @@
  {
   "company": "Anjali Labtech",
   "sector": "",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-18",
   "close_date": "2026-12-22",
   "listing_date": "2026-12-28",
@@ -400,7 +400,7 @@
  {
   "company": "NDR INVIT Trust",
   "sector": "",
-  "status": "Open",
+  "status": "Listing soon",
   "open_date": "2026-12-18",
   "close_date": "2026-12-22",
   "listing_date": "2026-12-31",
@@ -474,6 +474,10 @@
    {
     "d": "2026-12-22",
     "x": 0.53
+   },
+   {
+    "d": "2026-12-23",
+    "x": 0.53
    }
   ]
  },
@@ -506,6 +510,10 @@
    {
     "d": "2026-12-22",
     "x": 0.76
+   },
+   {
+    "d": "2026-12-23",
+    "x": 0.76
    }
   ]
  },
@@ -537,6 +545,10 @@
   "sub_trend": [
    {
     "d": "2026-12-22",
+    "x": 0.1
+   },
+   {
+    "d": "2026-12-23",
     "x": 0.1
    }
   ]
