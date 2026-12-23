@@ -115,7 +115,8 @@
     "d": "2026-12-18",
     "x": 1.1
    }
-  ]
+  ],
+  "listing_gain": 1.8
  },
  {
   "company": "Sillverton Industries",
@@ -155,7 +156,8 @@
     "d": "2026-12-18",
     "x": 4.31
    }
-  ]
+  ],
+  "listing_gain": -1.4
  },
  {
   "company": "Appl Containers",
@@ -458,7 +460,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.53,
+  "subscription_x": 0.63,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -477,7 +479,7 @@
    },
    {
     "d": "2026-12-23",
-    "x": 0.53
+    "x": 0.63
    }
   ]
  },
@@ -494,7 +496,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.76,
+  "subscription_x": 0.99,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -513,7 +515,7 @@
    },
    {
     "d": "2026-12-23",
-    "x": 0.76
+    "x": 0.99
    }
   ]
  },
@@ -530,7 +532,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.1,
+  "subscription_x": 0.14,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -549,7 +551,7 @@
    },
    {
     "d": "2026-12-23",
-    "x": 0.1
+    "x": 0.14
    }
   ]
  }
