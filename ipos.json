@@ -162,7 +162,7 @@
  {
   "company": "Appl Containers",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -210,7 +210,7 @@
  {
   "company": "Carlsberg India",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -258,7 +258,7 @@
  {
   "company": "Ujin Pharma",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -354,7 +354,7 @@
  {
   "company": "Hotel Polo Towers",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-17",
   "close_date": "2026-12-21",
   "listing_date": "2026-12-24",
@@ -480,6 +480,10 @@
    {
     "d": "2026-12-23",
     "x": 1.01
+   },
+   {
+    "d": "2026-12-24",
+    "x": 1.01
    }
   ]
  },
@@ -516,6 +520,10 @@
    {
     "d": "2026-12-23",
     "x": 2.45
+   },
+   {
+    "d": "2026-12-24",
+    "x": 2.45
    }
   ]
  },
@@ -551,6 +559,10 @@
    },
    {
     "d": "2026-12-23",
+    "x": 0.25
+   },
+   {
+    "d": "2026-12-24",
     "x": 0.25
    }
   ]
