@@ -205,7 +205,8 @@
     "d": "2026-12-21",
     "x": 7.05
    }
-  ]
+  ],
+  "listing_gain": 3.8
  },
  {
   "company": "Carlsberg India",
@@ -253,7 +254,8 @@
     "d": "2026-12-21",
     "x": 27.66
    }
-  ]
+  ],
+  "listing_gain": 19.8
  },
  {
   "company": "Ujin Pharma",
@@ -301,7 +303,8 @@
     "d": "2026-12-21",
     "x": 6.16
    }
-  ]
+  ],
+  "listing_gain": 8.5
  },
  {
   "company": "Anjali Labtech",
@@ -397,7 +400,8 @@
     "d": "2026-12-21",
     "x": 0.81
    }
-  ]
+  ],
+  "listing_gain": -10.4
  },
  {
   "company": "NDR INVIT Trust",
@@ -460,7 +464,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.01,
+  "subscription_x": 3.69,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -483,7 +487,7 @@
    },
    {
     "d": "2026-12-24",
-    "x": 1.01
+    "x": 3.69
    }
   ]
  },
@@ -500,7 +504,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 2.45,
+  "subscription_x": 22.03,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -523,7 +527,7 @@
    },
    {
     "d": "2026-12-24",
-    "x": 2.45
+    "x": 22.03
    }
   ]
  },
@@ -540,7 +544,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 0.25,
+  "subscription_x": 1.37,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -563,7 +567,7 @@
    },
    {
     "d": "2026-12-24",
-    "x": 0.25
+    "x": 1.37
    }
   ]
  },
