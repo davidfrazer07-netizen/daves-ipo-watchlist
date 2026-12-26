@@ -576,7 +576,7 @@
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-28",
-  "close_date": null,
+  "close_date": "2026-12-30",
   "listing_date": "2027-01-04",
   "price_band": "₹252–265",
   "price_hi": 265.0,
@@ -594,14 +594,15 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-23",
-  "groww_url": "https://groww.in/ipo/transline-technologies-ipo"
+  "groww_url": "https://groww.in/ipo/transline-technologies-ipo",
+  "lot_size": 56
  },
  {
   "company": "Oswal Cables",
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-28",
-  "close_date": null,
+  "close_date": "2026-12-30",
   "listing_date": "2027-01-04",
   "price_band": "₹100–106",
   "price_hi": 106.0,
@@ -619,14 +620,15 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-23",
-  "groww_url": "https://groww.in/ipo/oswal-cables-ipo"
+  "groww_url": "https://groww.in/ipo/oswal-cables-ipo",
+  "lot_size": 141
  },
  {
   "company": "Shriram Food Industry",
   "sector": "",
   "status": "Opens this week",
   "open_date": "2026-12-28",
-  "close_date": null,
+  "close_date": "2026-12-30",
   "listing_date": "2027-01-01",
   "price_band": "₹52–57",
   "price_hi": 57.0,
@@ -644,6 +646,7 @@
   "pat_margin": null,
   "loss": null,
   "auto_added": "2026-12-23",
-  "groww_url": "https://groww.in/ipo/shriram-food-industry-ipo"
+  "groww_url": "https://groww.in/ipo/shriram-food-industry-ipo",
+  "lot_size": 260
  }
 ]
