@@ -129,10 +129,10 @@
  {
   "company": "NDR INVIT Trust",
   "sector": "",
-  "status": "Listing soon",
+  "status": "Listed",
   "open_date": "2026-12-18",
   "close_date": "2026-12-22",
-  "listing_date": "2026-12-31",
+  "listing_date": "2026-12-30",
   "price_band": "₹144–145",
   "price_hi": 145.0,
   "issue_cr": null,
@@ -172,7 +172,8 @@
     "d": "2026-12-22",
     "x": 0.22
    }
-  ]
+  ],
+  "listing_gain": -1.0
  },
  {
   "company": "Krishna Buildspace",
@@ -212,7 +213,8 @@
     "d": "2026-12-24",
     "x": 3.69
    }
-  ]
+  ],
+  "listing_gain": 2.2
  },
  {
   "company": "Supreet Chemicals",
@@ -252,7 +254,8 @@
     "d": "2026-12-24",
     "x": 22.03
    }
-  ]
+  ],
+  "listing_gain": 7.7
  },
  {
   "company": "Sagar Defence Engineering",
@@ -292,7 +295,8 @@
     "d": "2026-12-24",
     "x": 1.37
    }
-  ]
+  ],
+  "listing_gain": 7.1
  },
  {
   "company": "Transline Technologies",
@@ -307,7 +311,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 3.3,
+  "subscription_x": 4.33,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -330,7 +334,7 @@
    },
    {
     "d": "2026-12-30",
-    "x": 3.3
+    "x": 4.33
    }
   ]
  },
@@ -347,7 +351,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 1.35,
+  "subscription_x": 1.88,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -370,7 +374,7 @@
    },
    {
     "d": "2026-12-30",
-    "x": 1.35
+    "x": 1.88
    }
   ]
  },
@@ -387,7 +391,7 @@
   "fresh_pct": null,
   "pe": null,
   "gmp_pct": null,
-  "subscription_x": 5.72,
+  "subscription_x": 6.9,
   "view": "New issue. Company figures not checked yet",
   "thesis": "Added automatically from the exchange calendar. The company figures have not been checked yet.",
   "risk": "Fresh issue, D/E, ROE, margins, anchors and promoter record are still blank. Read the RHP before bidding.",
@@ -410,7 +414,7 @@
    },
    {
     "d": "2026-12-30",
-    "x": 5.72
+    "x": 6.9
    }
   ]
  }
